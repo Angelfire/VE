@@ -126,13 +126,13 @@ export async function GET({ props }: Props) {
         name: "Inter",
         data: InterRegular,
         style: "normal",
-        weight: 700,
+        weight: 400,
       },
       {
         name: "Inter",
         data: InterBold,
         style: "normal",
-        weight: 400,
+        weight: 700,
       },
     ],
   })
