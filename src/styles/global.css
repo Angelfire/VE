@@ -8,6 +8,8 @@
   if the reader has them, and finally each platform's default monospace.
 */
 @theme {
+  /* --font-inter is defined by Astro's <Font /> component (see astro.config.ts). */
+  --font-sans: var(--font-inter);
   --font-mono:
     ui-monospace, "SF Mono", SFMono-Regular, "Cascadia Code", "Cascadia Mono", "JetBrains Mono",
     "Fira Code", Menlo, Monaco, Consolas, "Liberation Mono", "Ubuntu Mono", monospace;

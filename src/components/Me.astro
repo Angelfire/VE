@@ -2,37 +2,38 @@
 import { Image } from "astro:assets"
 
 import profile from "@/assets/profile.png"
+import SocialLinks from "@/components/SocialLinks.astro"
 ---
 
-<div class="my-9 flex gap-3 border-t border-slate-300 pt-5">
+<aside
+  class="my-12 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-start sm:gap-5"
+  aria-label="About the author"
+>
   <Image
     src={profile}
-    alt="Andres Bedoya"
-    width={96}
-    height={96}
+    alt="Andrés Bedoya"
+    width={80}
+    height={80}
     densities={[1, 2]}
-    class="h-24 w-24"
+    class="h-20 w-20 shrink-0 rounded-full ring-2 ring-white"
   />
-  <div>
+  <div class="flex flex-col gap-3 text-slate-700">
+    <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">Written by</p>
+    <p class="-mt-2 text-lg font-bold text-slate-900">Andrés Bedoya</p>
     <p>
-      About <strong>Andrés Bedoya</strong>
+      JavaScript software engineer, internet enthusiast and blogger from an early age. He strongly
+      believes in the free culture.
     </p>
-    <div class="flex flex-col gap-3">
-      <p>
-        JavaScript software engineer, internet enthusiast and blogger from an early age. He strongly
-        believes in the free culture.
-      </p>
-      <p>
-        Learn more about{" "}
-        <a
-          class="text-blue-500 underline hover:no-underline"
-          href="https://srhart.co/"
-          target="_blank"
-          rel="noreferrer"
-        >
-          Andrés Bedoya
-        </a>
-      </p>
+    <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
+      <a
+        class="font-medium text-blue-600 underline hover:no-underline"
+        href="https://srhart.co/"
+        target="_blank"
+        rel="noreferrer"
+      >
+        Learn more about me →
+      </a>
+      <SocialLinks />
     </div>
   </div>
-</div>
+</aside>

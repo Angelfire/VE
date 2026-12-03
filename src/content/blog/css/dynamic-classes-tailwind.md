@@ -10,7 +10,7 @@ tags: ["CSS", "TailwindCSS"]
 Yesterday I was playing with OpenAI (as usual), creating one of my many experiments, testing new prompts, etc.
 
 ## <a class="hover:no-underline text-blue underline" href="https://github.com/Angelfire/colorette" target="_blank" rel="noreferrer">Colorette</a>
-![Colorette](https://user-images.githubusercontent.com/315504/218640623-ebb99f22-96bc-41c7-8ec4-c774cbf1a590.png)
+![Colorette](../../../assets/posts/colorette.png)
 
 Basically the idea is to generate a color palette with a description and a title based on a series of words that we indicate to the AI, up to this point it looks like a fairly simple data structure:
 

@@ -1,0 +1,25 @@
+---
+import { SOCIAL_LINKS } from "@/lib/social"
+
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<ul class:list={["flex gap-3", className]}>
+  {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
+    <li>
+      <a
+        aria-label={label}
+        class="inline-flex w-5 items-center justify-center rounded-sm hover:opacity-60 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+        href={href}
+        title={label}
+        {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
+      >
+        <Icon />
+      </a>
+    </li>
+  ))}
+</ul>

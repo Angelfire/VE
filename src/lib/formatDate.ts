@@ -9,6 +9,9 @@ export function getFormattedDate({ date, options = {}, locale = "en-US" }: GetFo
     day: "numeric",
     month: "short",
     year: "numeric",
+    // Frontmatter dates ("2026-02-12") are parsed as UTC midnight; formatting
+    // them in a local zone west of UTC would show the previous day.
+    timeZone: "UTC",
     ...options,
   }
 

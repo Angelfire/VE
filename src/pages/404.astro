@@ -1,6 +1,13 @@
 ---
+import { getCollection } from "astro:content"
+
 import Emoji from "@/components/icons/emoji.svg"
 import BlogLayout from "@/layouts/BlogLayout.astro"
+
+import { sortMDByDate } from "@/lib/blogPosts"
+import { getFormattedDate } from "@/lib/formatDate"
+
+const latestPosts = sortMDByDate(await getCollection("blog")).slice(0, 5)
 ---
 
 <BlogLayout
@@ -8,14 +15,55 @@ import BlogLayout from "@/layouts/BlogLayout.astro"
   description="Oops! It looks like this page is lost in space!"
 >
   <div class="container mx-auto mb-16 px-4">
-    <div class="flex flex-col items-center justify-center gap-2">
+    <div class="flex flex-col items-center gap-3 text-center">
       <Emoji />
-      <h1 class="text-center text-9xl font-bold text-slate-500">404</h1>
-      <p class="text-center text-3xl">Oops! It looks like this page is lost in space!</p>
-      <p>But do not worry, you can find plenty of other things in our homepage.</p>
-      <a href="/" class="rounded-lg bg-slate-200 px-4 py-3">
-        Go to Homepage
-      </a>
+      <h1 class="text-8xl font-black tracking-tight text-slate-400 md:text-9xl">404</h1>
+      <p class="text-2xl font-semibold text-slate-900 md:text-3xl">
+        Oops! This page is lost in space.
+      </p>
+      <p class="text-slate-600">
+        It may have moved or never existed. Here is what I've written lately.
+      </p>
     </div>
+
+    <section class="mx-auto mt-12 max-w-[42rem]" aria-labelledby="latest-posts">
+      <h2 id="latest-posts" class="mb-4 text-xl font-bold text-slate-900">
+        Latest posts
+      </h2>
+      <ul class="divide-y divide-slate-200 border-y border-slate-200">
+        {latestPosts.map(({ data: { slug, title, pubDate } }) => (
+          <li>
+            <a
+              class="group flex flex-col gap-1 py-4 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none sm:flex-row sm:items-baseline sm:gap-6"
+              href={`/${slug}`}
+            >
+              <time
+                class="shrink-0 text-xs text-slate-500 sm:w-24"
+                datetime={new Date(pubDate).toISOString()}
+              >
+                {getFormattedDate({ date: pubDate })}
+              </time>
+              <span class="font-semibold text-slate-900 group-hover:text-blue-600 group-hover:underline">
+                {title}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+      <div class="mt-8 flex justify-center gap-3">
+        <a
+          class="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-700"
+          href="/"
+        >
+          Go to homepage
+        </a>
+        <a
+          class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:border-slate-900"
+          href="/tags"
+        >
+          Browse tags
+        </a>
+      </div>
+    </section>
   </div>
 </BlogLayout>

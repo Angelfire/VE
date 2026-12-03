@@ -17,7 +17,7 @@ But none of them made me stop looking.
 
 Until Ghostty.
 
-![Ghostty Terminal](/images/posts/ghostty-terminal.png)
+![Ghostty Terminal](../../../assets/posts/ghostty-terminal.png)
 
 ## It Feels Fast in a Way You Notice
 
