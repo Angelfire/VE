@@ -17,7 +17,7 @@ So how does this affect or why do I say that computer generated random numbers a
 
 If you want to generate a "random" number using a computer and JavaScript, you can use `Math.random()` function that returns a floating-point number in the range 0 to less than 1 (inclusive of 0, but not 1).
 
-```
+```txt
 0.3111280542759336
 0.25985434139900176
 0.3802321554535415
