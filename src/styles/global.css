@@ -155,3 +155,51 @@
 .code-window pre code {
   font-family: inherit;
 }
+
+/*
+  "#" links on post headings, added by src/scripts/postReading.ts.
+  Hidden until the heading is hovered or the link is focused; always shown on
+  touch screens, where there is no hover.
+*/
+.prose :is(h2, h3, h4) > a.heading-anchor {
+  margin-left: 0.35em;
+  font-weight: 400;
+  color: var(--color-slate-400);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.prose :is(h2, h3, h4):hover > a.heading-anchor,
+.prose :is(h2, h3, h4) > a.heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.prose :is(h2, h3, h4) > a.heading-anchor:hover {
+  color: var(--color-blue-600);
+}
+
+@media (hover: none) {
+  .prose :is(h2, h3, h4) > a.heading-anchor {
+    opacity: 1;
+  }
+}
+
+/*
+  Inline code in posts. Scoped to <code> outside <pre>: the same styles on the
+  <code> inside a code block padded only its first line (inline padding) and
+  painted untokenized text, like plain-text blocks, blue instead of the theme
+  color.
+*/
+.prose :where(:not(pre) > code) {
+  border-radius: var(--radius-sm);
+  padding: 0.25rem 0.5rem;
+  font-family: var(--font-mono);
+  font-weight: 500;
+  color: var(--color-blue-600);
+}
+
+.prose :where(:not(pre) > code)::before,
+.prose :where(:not(pre) > code)::after {
+  content: none;
+}

@@ -20,7 +20,7 @@ const post = Astro.props
 
 const {
   body,
-  data: { description, pubDate, slug, tags, title },
+  data: { description, pubDate, slug, tags, title, updatedDate },
   rendered,
 } = post
 
@@ -33,6 +33,7 @@ const { Content } = await render(post)
 <BlogPost
   description={description}
   pubDate={pubDate}
+  updatedDate={updatedDate}
   readingTime={getReadingTime(body)}
   title={title}
   slug={slug}

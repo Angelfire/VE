@@ -1,6 +1,8 @@
 ---
 import SocialLinks from "@/components/SocialLinks.astro"
 
+import { tagHref } from "@/lib/tags"
+
 interface Props {
   tags: string[]
 }
@@ -26,7 +28,7 @@ const isTagsIndex = Astro.url.pathname.replace(/\/$/, "") === "/tags"
           {tags.map((tag, index) => (
             <li class="flex items-center gap-5 text-sm text-slate-900">
               <span>{`/${String(index + 1).padStart(2, "0")}`}</span>
-              <a class="min-w-24 p-1 underline hover:no-underline" href={`/tags/${tag}`}>
+              <a class="min-w-24 p-1 underline hover:no-underline" href={tagHref(tag)}>
                 {`#${tag}`}
               </a>
             </li>

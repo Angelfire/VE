@@ -2,6 +2,7 @@
 export interface Props {
   article?: {
     pubDate: Date
+    updatedDate?: Date
     tags?: string[]
   }
   description: string
@@ -46,6 +47,9 @@ const { article, description, title, slug } = Astro.props
 <meta property="og:image:alt" content={title} />
 <meta property="og:image:type" content="image/png" />
 {article && <meta property="article:published_time" content={article.pubDate.toISOString()} />}
+{article?.updatedDate && (
+  <meta property="article:modified_time" content={article.updatedDate.toISOString()} />
+)}
 {article && <meta property="article:author" content="Andres Bedoya" />}
 {article?.tags?.map(tag => (
   <meta property="article:tag" content={tag} />
