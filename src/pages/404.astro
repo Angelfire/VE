@@ -16,7 +16,7 @@ const latestPosts = sortMDByDate(await getCollection("blog")).slice(0, 5)
 >
   <div class="container mx-auto mb-16 px-4">
     <div class="flex flex-col items-center gap-3 text-center">
-      <Emoji />
+      <Emoji aria-hidden="true" />
       <h1 class="text-8xl font-black tracking-tight text-slate-400 md:text-9xl">404</h1>
       <p class="text-2xl font-semibold text-slate-900 md:text-3xl">
         Oops! This page is lost in space.
@@ -67,3 +67,14 @@ const latestPosts = sortMDByDate(await getCollection("blog")).slice(0, 5)
     </section>
   </div>
 </BlogLayout>
+
+<script is:inline>
+  // Tag pages moved to lowercase URLs (/tags/JavaScript -> /tags/javascript).
+  // Send old links to the new address instead of showing the 404.
+  ;(() => {
+    const path = location.pathname
+    if (path.startsWith("/tags/") && path !== path.toLowerCase()) {
+      location.replace(path.toLowerCase() + location.search + location.hash)
+    }
+  })()
+</script>

@@ -2,10 +2,11 @@
 import BlogLayout from "@/layouts/BlogLayout.astro"
 
 import Airplane from "@/components/icons/airplane.svg"
+import BlogContent from "@/components/BlogContent.astro"
 import Me from "@/components/Me.astro"
 
 import { getFormattedDate } from "@/lib/formatDate"
-import BlogContent from "@/components/BlogContent.astro"
+import { tagHref } from "@/lib/tags"
 
 interface Heading {
   depth: number
@@ -18,38 +19,82 @@ interface Props {
   headings?: Heading[]
   title: string
   pubDate: Date
+  updatedDate?: Date
   readingTime: number
   slug?: string
   tags?: string[]
 }
 
-const { description, pubDate, readingTime, slug, title, headings, tags } = Astro.props
+const { description, pubDate, updatedDate, readingTime, slug, title, headings, tags } = Astro.props
 
-const dateTime = new Date(pubDate).toISOString()
-const showHeadings = (headings?.length ?? 0) > 0
+// The table of contents lists h2 and h3 only.
+const tocHeadings = (headings ?? []).filter(({ depth }) => depth === 2 || depth === 3)
+const showHeadings = tocHeadings.length > 0
+
+// Structured data for search engines (schema.org BlogPosting).
+const canonicalURL = new URL(Astro.url.pathname, Astro.site)
+const jsonLd = {
+  "@context": "https://schema.org",
+  "@type": "BlogPosting",
+  headline: title,
+  description,
+  datePublished: pubDate.toISOString(),
+  dateModified: (updatedDate ?? pubDate).toISOString(),
+  url: canonicalURL.href,
+  mainEntityOfPage: { "@type": "WebPage", "@id": canonicalURL.href },
+  image: slug ? new URL(`/${slug}/og.png`, Astro.site).href : undefined,
+  keywords: tags?.join(", "),
+  author: { "@type": "Person", name: "Andrés Bedoya", url: "https://srhart.co/" },
+  isPartOf: { "@type": "Blog", name: "Velocidad de Escape", url: Astro.site?.href },
+}
+// Escape "<" so post content can never close the <script> element.
+const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, "\\u003c")
 ---
 
-<BlogLayout title={title} description={description} slug={slug} article={{ pubDate, tags }}>
+<BlogLayout
+  title={title}
+  description={description}
+  slug={slug}
+  article={{ pubDate, updatedDate, tags }}
+>
+  <script type="application/ld+json" set:html={jsonLdHtml} />
+  <!-- Reading progress, filled by the script below. -->
+  <div
+    class="pointer-events-none fixed inset-x-0 top-0 z-60 h-0.5 origin-left bg-linear-to-r from-pink-600 to-blue-600"
+    style="transform: scaleX(0)"
+    aria-hidden="true"
+    data-reading-progress
+  ></div>
+
   <div class="mx-auto flex w-full max-w-5xl gap-10 px-4">
     {showHeadings && (
-      <aside class="sticky top-24 hidden h-fit w-52 shrink-0 border-r border-slate-300 py-4 pr-4 text-sm leading-6 md:block">
-        <BlogContent headings={headings as Heading[]} />
+      <aside class="sticky top-24 hidden h-fit max-h-[calc(100vh-8rem)] w-52 shrink-0 overflow-y-auto py-4 pr-2 text-sm leading-6 md:block">
+        <BlogContent headings={tocHeadings} id="toc-desktop" />
       </aside>
     )}
 
-    <article class="min-w-0 flex-1" itemscope itemtype="http://schema.org/Article">
+    <article class="min-w-0 flex-1" data-post>
       <div class="mx-auto max-w-[42rem]">
         <header class="mb-10" id="header">
           <h1
-            class="text-3xl leading-tight font-extrabold tracking-tight text-balance text-slate-900 md:text-4xl"
-            itemprop="headline"
+            class="text-3xl leading-tight font-extrabold tracking-tight text-balance text-slate-900 focus:outline-none md:text-4xl"
+            tabindex="-1"
           >
             {title}
           </h1>
           <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-slate-300 pb-4 text-sm text-slate-600">
-            <time datetime={dateTime} itemprop="datePublished">
-              {getFormattedDate({ date: pubDate })}
-            </time>
+            <time datetime={pubDate.toISOString()}>{getFormattedDate({ date: pubDate })}</time>
+            {updatedDate && (
+              <>
+                <span aria-hidden="true">·</span>
+                <span>
+                  Updated{" "}
+                  <time datetime={updatedDate.toISOString()}>
+                    {getFormattedDate({ date: updatedDate })}
+                  </time>
+                </span>
+              </>
+            )}
             <span aria-hidden="true">·</span>
             <span>{readingTime} min read</span>
             {tags && tags.length > 0 && (
@@ -60,8 +105,7 @@ const showHeadings = (headings?.length ?? 0) > 0
                     <li>
                       <a
                         class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-900 hover:text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
-                        href={`/tags/${tag}`}
-                        itemprop="keywords"
+                        href={tagHref(tag)}
                       >
                         {`#${tag}`}
                       </a>
@@ -75,7 +119,7 @@ const showHeadings = (headings?.length ?? 0) > 0
 
         {showHeadings && (
           <div class="mb-8 block rounded-lg border border-slate-300 bg-slate-100 p-4 md:hidden">
-            <BlogContent headings={headings as Heading[]} />
+            <BlogContent headings={tocHeadings} id="toc-mobile" />
           </div>
         )}
 
@@ -87,44 +131,17 @@ const showHeadings = (headings?.length ?? 0) > 0
     </article>
     <button
       id="topHeader"
-      class="fixed right-4 bottom-20 z-50 hidden h-10 w-10 translate-y-28 cursor-pointer rounded-full border-2 border-transparent bg-slate-300 text-3xl opacity-0 transition-all duration-300 hover:border-slate-400 data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:right-8 sm:h-12 sm:w-12 md:flex md:items-center md:justify-center"
-      aria-label="Back to Top"
+      class="fixed right-4 bottom-6 z-50 flex h-11 w-11 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-slate-300 text-3xl opacity-0 shadow-md transition-all duration-300 hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:right-8 sm:bottom-20 sm:h-12 sm:w-12"
+      type="button"
+      aria-label="Back to top"
       data-show="false"
+      inert
     >
-      <Airplane />
+      <Airplane aria-hidden="true" />
     </button>
   </div>
 </BlogLayout>
 <script>
   import "@/scripts/copyCode"
-
-  let observer: IntersectionObserver | undefined
-
-  function setupScrollButton() {
-    // Drop the observer from the previous page before wiring up the new one.
-    observer?.disconnect()
-    observer = undefined
-
-    const scrollBtn = document.getElementById("topHeader")
-    const targetHeader = document.getElementById("header")
-
-    if (!scrollBtn || !targetHeader) {
-      return
-    }
-
-    observer = new IntersectionObserver(entries => {
-      entries.forEach(entry => {
-        // Solo mostrar el botón cuando el encabezado esté fuera de vista
-        scrollBtn.dataset.show = (!entry.isIntersecting).toString()
-      })
-    })
-    observer.observe(targetHeader)
-
-    scrollBtn.addEventListener("click", () => {
-      document.documentElement.scrollTo({ top: 0, behavior: "smooth" })
-    })
-  }
-
-  // Runs on the first load and after every <ClientRouter /> navigation.
-  document.addEventListener("astro:page-load", setupScrollButton)
+  import "@/scripts/postReading"
 </script>

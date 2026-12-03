@@ -6,6 +6,7 @@ import { getCollection } from "astro:content"
 
 interface Props {
   page: Page<CollectionEntry<"blog">>
+  tag: string
   uniqueTags: string[]
 }
 
@@ -15,6 +16,7 @@ import Pagination from "@/components/Pagination.astro"
 
 import { getUniqueTags, sortMDByDate } from "@/lib/blogPosts"
 import { getFormattedDate } from "@/lib/formatDate"
+import { tagSlug } from "@/lib/tags"
 
 export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
   const posts = await getCollection("blog")
@@ -25,15 +27,15 @@ export async function getStaticPaths({ paginate }: GetStaticPathsOptions) {
     const filterPosts = sortedPosts.filter(post => post.data.tags?.includes(tag))
 
     return paginate(filterPosts, {
-      params: { tag },
-      props: { uniqueTags: tags },
+      params: { tag: tagSlug(tag) },
+      props: { tag, uniqueTags: tags },
       pageSize: 50,
     })
   })
 }
 
-const { page, uniqueTags } = Astro.props
-const { tag } = Astro.params
+// `tag` keeps its display case ("JavaScript"); the URL param is lowercase.
+const { page, tag, uniqueTags } = Astro.props
 ---
 
 <BlogLayout title={`Velocidad de Escape - Tag: ${tag}`} description={`Posts tagged with: ${tag}`}>
@@ -62,7 +64,7 @@ const { tag } = Astro.params
             )
           })}
         </section>
-        <Pagination page={page} url={`/tags/${tag}/`} />
+        <Pagination page={page} url={`/tags/${tagSlug(tag)}/`} />
       </div>
     </div>
   </div>

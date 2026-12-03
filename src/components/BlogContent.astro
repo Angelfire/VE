@@ -7,28 +7,35 @@ interface Heading {
 
 interface Props {
   headings: Heading[]
+  /** Unique per instance: the post renders one TOC for desktop and one for mobile. */
+  id: string
 }
 
-const { headings } = Astro.props
+const { headings, id } = Astro.props
+
+// h2 and h3 only: deeper levels make the list noisy without helping navigation.
+const items = headings.filter(heading => heading.depth === 2 || heading.depth === 3)
+const titleId = `${id}-title`
 ---
 
-<aside>
-  <nav class="sticky">
-    <h2 class="mb-2 text-lg font-semibold text-slate-700 md:text-slate-900">Table of Contents</h2>
-    <ul>
-      {headings.map(heading => (
-        <li class="group flex items-center py-1">
-          {[...Array(heading.depth - 1)].map(() => (
-            <span class="inline-block w-4" />
-          ))}
-          <a
-            class="text-slate-900 transition-all duration-200 ease-in-out hover:text-blue-600 focus:text-blue-600 focus:outline-hidden focus:ring-2 focus:ring-blue-400 group-hover:underline"
-            href={`#${heading.slug}`}
-          >
-            {heading.text}
-          </a>
-        </li>
-      ))}
-    </ul>
-  </nav>
-</aside>
+<nav aria-labelledby={titleId} data-toc>
+  <h2 id={titleId} class="mb-2 text-lg font-semibold text-slate-900">
+    Table of Contents
+  </h2>
+  <ul class="border-l border-slate-200">
+    {items.map(heading => (
+      <li>
+        <a
+          class:list={[
+            "-ml-px block border-l-2 border-transparent py-1 pr-1 text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none aria-[current=true]:border-blue-600 aria-[current=true]:font-medium aria-[current=true]:text-blue-700",
+            heading.depth === 3 ? "pl-6" : "pl-3",
+          ]}
+          href={`#${heading.slug}`}
+          data-toc-link={heading.slug}
+        >
+          {heading.text}
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>

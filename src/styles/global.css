@@ -155,3 +155,32 @@
 .code-window pre code {
   font-family: inherit;
 }
+
+/*
+  "#" links on post headings, added by src/scripts/postReading.ts.
+  Hidden until the heading is hovered or the link is focused; always shown on
+  touch screens, where there is no hover.
+*/
+.prose :is(h2, h3, h4) > a.heading-anchor {
+  margin-left: 0.35em;
+  font-weight: 400;
+  color: var(--color-slate-400);
+  text-decoration: none;
+  opacity: 0;
+  transition: opacity 150ms ease;
+}
+
+.prose :is(h2, h3, h4):hover > a.heading-anchor,
+.prose :is(h2, h3, h4) > a.heading-anchor:focus-visible {
+  opacity: 1;
+}
+
+.prose :is(h2, h3, h4) > a.heading-anchor:hover {
+  color: var(--color-blue-600);
+}
+
+@media (hover: none) {
+  .prose :is(h2, h3, h4) > a.heading-anchor {
+    opacity: 1;
+  }
+}
