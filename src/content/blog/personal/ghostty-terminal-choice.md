@@ -2,7 +2,7 @@
 title: "Why Ghostty Finally Became My Terminal of Choice"
 slug: "personal/why-ghostty-finally-became-my-terminal-of-choice"
 pubDate: "2026-02-12"
-description: "Why Ghostty Finally Became My Terminal of Choice"
+description: "After years of switching between Terminator, iTerm and Warp, Ghostty is the terminal that made me stop looking: fast, lightweight and well configured."
 author: "Andres Bedoya"
 tags: ["Personal"]
 ---

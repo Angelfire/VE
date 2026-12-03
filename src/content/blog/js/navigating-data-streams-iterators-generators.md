@@ -2,7 +2,7 @@
 title: "Navigating Data Streams: An Exploration of JavaScript Iterators and Generators"
 slug: "js/navigating-data-streams-iterators-generators"
 pubDate: "2023-11-22"
-description: "Navigating Data Streams: An Exploration of JavaScript Iterators and Generators"
+description: "How JavaScript iterators and generators work: the iterator protocol, pausing and resuming execution, and lazy evaluation with practical examples."
 author: "Andres Bedoya"
 tags: ["JavaScript"]
 ---

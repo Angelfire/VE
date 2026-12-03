@@ -2,7 +2,7 @@
 title: "La importancia de hacer nada"
 slug: "personal/importancia-hacer-nada"
 pubDate: "2023-01-11"
-description: "La importancia de hacer nada"
+description: "Después de perder mi trabajo decidí no hacer nada por un tiempo. Una reflexión sobre el descanso en una sociedad obsesionada con estar ocupada."
 author: "Andres Bedoya"
 tags: ["Personal"]
 ---

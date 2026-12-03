@@ -2,7 +2,7 @@
 title: "Why in JS typeof array and null is object?"
 slug: "js/why-js-typeof-array-null-object"
 pubDate: "2023-05-10"
-description: "Why in JS typeof array and null is object?"
+description: "Why typeof returns \"object\" for arrays and null in JavaScript, and how to check for them correctly."
 author: "Andres Bedoya"
 tags: ["JavaScript"]
 ---

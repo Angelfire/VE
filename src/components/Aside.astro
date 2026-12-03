@@ -12,7 +12,7 @@ const { tags } = Astro.props
 const isTagsIndex = Astro.url.pathname.replace(/\/$/, "") === "/tags"
 ---
 
-<aside class="border-line w-full lg:w-1/4 lg:border-r lg:pr-8 xl:pr-12">
+<aside class="border-slate-300 w-full lg:w-1/4 lg:border-r lg:pr-8 xl:pr-12">
   <div class="flex flex-col">
     <div class="mb-3 text-slate-900">
       <h2 class="mb-4 text-2xl font-semibold">Index.</h2>
@@ -67,7 +67,7 @@ const isTagsIndex = Astro.url.pathname.replace(/\/$/, "") === "/tags"
         <ul class="flex flex-col gap-1">
           {tags.map((tag, index) => (
             <li class="flex items-center gap-5 text-sm text-slate-900">
-              <span>{`/${String(index).padStart(2, "0")}`}</span>
+              <span>{`/${String(index + 1).padStart(2, "0")}`}</span>
               <a class="min-w-24 p-1 underline hover:no-underline" href={`/tags/${tag}`}>
                 {`#${tag}`}
               </a>
