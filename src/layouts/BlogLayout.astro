@@ -11,20 +11,27 @@ interface Props {
   title: string
   description: string
   slug?: string
+  /** Render the site name as the page <h1>; only the home page should do this. */
+  isRootPath?: boolean
+  /** Present on blog posts: switches the Open Graph type to "article". */
+  article?: {
+    pubDate: Date
+    tags?: string[]
+  }
 }
 
-const { description, slug, title } = Astro.props
+const { article, description, isRootPath = false, slug, title } = Astro.props
 ---
 
 <!doctype html>
 <html lang="en">
   <head>
-    <Metadata title={title} description={description} slug={slug} />
+    <Metadata title={title} description={description} slug={slug} article={article} />
     <ClientRouter />
   </head>
   <body>
     <div class="flex min-h-screen flex-col">
-      <Header isRootPath={true} />
+      <Header isRootPath={isRootPath} />
       <main class="mt-6 flex w-full flex-1 flex-col md:mt-12">
         <slot />
       </main>

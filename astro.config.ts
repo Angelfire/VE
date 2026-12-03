@@ -13,6 +13,9 @@ export default defineConfig({
   // Keep the v6 behavior so rendered text stays the same.
   compressHTML: true,
 
+  // Prefetch internal links on hover/focus so navigations feel instant.
+  prefetch: { prefetchAll: true },
+
   markdown: {
     shikiConfig: {
       theme: "one-dark-pro",

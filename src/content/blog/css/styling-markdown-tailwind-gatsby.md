@@ -2,7 +2,7 @@
 title: "Styling markdown posts with Tailwind CSS in GatsbyJS"
 slug: "css/styling-markdown-tailwind-gatsby"
 pubDate: "2020-07-14"
-description: "Styling markdown posts with Tailwind CSS in GatsbyJS"
+description: "How to add Tailwind CSS classes to the HTML generated from Markdown posts in Gatsby using gatsby-remark-classes."
 author: "Andres Bedoya"
 tags: ["CSS", "TailwindCSS"]
 ---

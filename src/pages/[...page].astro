@@ -30,10 +30,11 @@ const { page, uniqueTags } = Astro.props
 ---
 
 <BlogLayout
+  isRootPath
   title="Velocidad de Escape"
   description="Personal blog by Andrés Bedoya. I just want to share some personal things and others related to the headaches that programming produces."
 >
-  <div class="container mx-auto mb-16 px-4 md:px-0">
+  <div class="container mx-auto mb-16 px-4">
     <div class="flex flex-wrap">
       <Aside tags={uniqueTags} />
       <div class="w-full lg:w-3/4 lg:pl-8 xl:pl-12">
@@ -48,14 +49,14 @@ const { page, uniqueTags } = Astro.props
             return (
               <article class="mb-12">
                 <header class="mb-4 flex flex-col gap-y-2 border-b border-dashed border-slate-900 pb-1 sm:flex-row sm:items-end sm:gap-x-6">
-                  <time class="font-text text-xs sm:pb-1" datetime={dateTime}>
+                  <time class="text-xs sm:pb-1" datetime={dateTime}>
                     /{getFormattedDate({ date: pubDate })}
                   </time>
                   <h2 class="text-3xl font-bold text-slate-900">
                     <a href={`/${slug}`}>{title}</a>
                   </h2>
                 </header>
-                <p class="font-text mb-4 break-words">
+                <p class="mb-4 break-words">
                   <PostExcerpt text={body} maxLength={600} />
                 </p>
                 <div class="flex justify-end gap-4">

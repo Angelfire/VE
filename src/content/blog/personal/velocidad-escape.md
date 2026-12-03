@@ -2,7 +2,7 @@
 title: "Velocidad de Escape: La cibercultura en el final del siglo"
 slug: "personal/velocidad-escape"
 pubDate: "2022-12-15"
-description: "Velocidad de Escape: La cibercultura en el final del siglo"
+description: "Where the name of this blog comes from: Mark Dery's book about cyberculture and the escape velocity of computer culture."
 author: "Andres Bedoya"
 tags: ["Personal"]
 ---

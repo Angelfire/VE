@@ -2,7 +2,7 @@
 title: "Are computer generated random numbers really random?"
 slug: "cs/computer-generated-random-numbers"
 pubDate: "2020-06-25"
-description: "Are computer generated random numbers really random?"
+description: "Computers are deterministic, so are their random numbers really random? A short introduction to pseudo-random numbers, Math.random() and true randomness."
 author: "Andres Bedoya"
 tags: ["CS"]
 ---

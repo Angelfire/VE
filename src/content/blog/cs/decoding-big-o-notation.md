@@ -2,7 +2,7 @@
 title: "Decoding Big O Notation: A Clear Guide to Algorithm Efficiency"
 slug: "cs/decoding-big-o-notation"
 pubDate: "2024-03-04"
-description: "Decoding Big O Notation: A Clear Guide to Algorithm Efficiency"
+description: "A clear, beginner-friendly guide to Big O notation and how to measure the efficiency of your algorithms as the input grows."
 author: "Andres Bedoya"
 tags: ["CS"]
 ---

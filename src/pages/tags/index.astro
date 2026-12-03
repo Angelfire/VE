@@ -12,22 +12,21 @@ import Aside from "@/components/Aside.astro"
 ---
 
 <BlogLayout title="Velocidad de Escape - All Tags" description="All Tags from Velocidad de Escape">
-  <div class="container mx-auto mb-16 px-4 md:px-0">
+  <div class="container mx-auto mb-16 px-4">
     <div class="flex flex-wrap pt-4">
       <Aside tags={tags} />
       <div class="w-full lg:w-3/4 lg:pl-8 xl:pl-12">
         <section>
-          <h2 class="mb-4 text-2xl font-semibold">Tags.</h2>
+          <h1 class="mb-4 text-2xl font-semibold">Tags.</h1>
           <ul class="flex flex-col gap-2">
             {Object.entries(tagsCount).map(([tag, val], index) => (
               <li class="flex gap-5 text-sm text-slate-900">
-                <span>{`/${String(index).padStart(2, "0")}`}</span>
+                <span>{`/${String(index + 1).padStart(2, "0")}`}</span>
                 <div>
                   <a
                     class="underline hover:no-underline"
                     href={`/tags/${tag}`}
                     title={`View posts with the tag: ${tag}`}
-                    rel="prefetch"
                   >
                     {`#${tag}`}
                   </a>
