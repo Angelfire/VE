@@ -90,7 +90,7 @@ We say that an algorithm is **O(f(n))** if the number of simple operations the c
 
 ## Big O Notation Examples
 
-![Big O Notation](https://github.com/Angelfire/VEAstro/assets/315504/24f2270c-3a8a-45fe-8d36-d9b007294a41)
+![Big O Notation](../../../assets/posts/big-o-notation.jpg)
 
 ### O(1) - Constant Time:
 

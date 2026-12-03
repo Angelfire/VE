@@ -3,6 +3,7 @@ import Metadata from "@/components/Metadata.astro"
 import Footer from "@/components/Footer.astro"
 import Header from "@/components/Header.astro"
 
+import { Font } from "astro:assets"
 import { ClientRouter } from "astro:transitions"
 
 import "@/styles/global.css"
@@ -27,9 +28,10 @@ const { article, description, isRootPath = false, slug, title } = Astro.props
 <html lang="en">
   <head>
     <Metadata title={title} description={description} slug={slug} article={article} />
+    <Font cssVariable="--font-inter" preload={[{ subset: "latin", style: "normal" }]} />
     <ClientRouter />
   </head>
-  <body>
+  <body class="text-slate-800 antialiased">
     <div class="flex min-h-screen flex-col">
       <Header isRootPath={isRootPath} />
       <main class="mt-6 flex w-full flex-1 flex-col md:mt-12">

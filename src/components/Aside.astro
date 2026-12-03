@@ -1,8 +1,5 @@
 ---
-import GithubIcon from "@/components/icons/github.svg"
-import LinkedInIcon from "@/components/icons/linkedin.svg"
-import RssIcon from "@/components/icons/rss.svg"
-import TwitterIcon from "@/components/icons/twitter.svg"
+import SocialLinks from "@/components/SocialLinks.astro"
 
 interface Props {
   tags: string[]
@@ -21,46 +18,7 @@ const isTagsIndex = Astro.url.pathname.replace(/\/$/, "") === "/tags"
         learnings from day to day. I hope you find some things useful.
       </p>
     </div>
-    <div class="mb-12 flex gap-3 md:mb-0 lg:pt-0">
-      <a
-        aria-label="Github account"
-        class="inline-flex w-5 items-center justify-center hover:opacity-60"
-        href="https://github.com/angelfire"
-        rel="noreferrer"
-        target="_blank"
-        title="Github account"
-      >
-        <GithubIcon />
-      </a>
-      <a
-        aria-label="Linkedin account"
-        class="inline-flex w-5 items-center justify-center hover:opacity-60"
-        href="https://www.linkedin.com/in/sabedoya/"
-        rel="noreferrer"
-        target="_blank"
-        title="Linkedin account"
-      >
-        <LinkedInIcon />
-      </a>
-      <a
-        aria-label="Rss Feed for Velocidad de Escape"
-        class="inline-flex w-5 items-center justify-center hover:opacity-60"
-        href="/rss.xml"
-        title="Rss Feed for Velocidad de Escape"
-      >
-        <RssIcon />
-      </a>
-      <a
-        aria-label="Twitter account"
-        class="inline-flex w-5 items-center justify-center hover:opacity-60"
-        href="https://twitter.com/intent/follow?screen_name=MonsieurHart"
-        rel="noreferrer"
-        target="_blank"
-        title="Twitter account"
-      >
-        <TwitterIcon />
-      </a>
-    </div>
+    <SocialLinks class="mb-12 md:mb-0" />
     {!isTagsIndex && (
       <div class="mb-12 md:mt-12 md:mb-0">
         <h2 class="mb-4 text-2xl font-semibold">Tags.</h2>

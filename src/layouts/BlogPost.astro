@@ -18,53 +18,72 @@ interface Props {
   headings?: Heading[]
   title: string
   pubDate: Date
+  readingTime: number
   slug?: string
   tags?: string[]
 }
 
-const { description, pubDate, slug, title, headings, tags } = Astro.props
+const { description, pubDate, readingTime, slug, title, headings, tags } = Astro.props
 
 const dateTime = new Date(pubDate).toISOString()
 const showHeadings = (headings?.length ?? 0) > 0
 ---
 
 <BlogLayout title={title} description={description} slug={slug} article={{ pubDate, tags }}>
-  <div class="relative mx-auto flex w-full max-w-(--breakpoint-lg)">
+  <div class="mx-auto flex w-full max-w-5xl gap-10 px-4">
     {showHeadings && (
-      <aside class="sticky top-24 hidden h-fit w-52 border-r border-slate-300 p-4 text-sm leading-6 md:block">
+      <aside class="sticky top-24 hidden h-fit w-52 shrink-0 border-r border-slate-300 py-4 pr-4 text-sm leading-6 md:block">
         <BlogContent headings={headings as Heading[]} />
       </aside>
     )}
 
-    <article
-      class="container mx-auto max-w-(--breakpoint-lg) px-4 md:pl-8"
-      itemscope
-      itemtype="http://schema.org/Article"
-    >
-      <header class="mb-8" id="header">
-        <h1
-          class="border-b border-slate-300 pb-2 text-3xl font-extrabold text-slate-900 md:text-4xl"
-          itemprop="headline"
-        >
-          {title}
-        </h1>
-        <div class="flex justify-between pt-2 text-slate-600">
-          <time class="pb-1 text-sm" datetime={dateTime}>
-            {getFormattedDate({ date: pubDate })}
-          </time>
-        </div>
-      </header>
+    <article class="min-w-0 flex-1" itemscope itemtype="http://schema.org/Article">
+      <div class="mx-auto max-w-[42rem]">
+        <header class="mb-10" id="header">
+          <h1
+            class="text-3xl leading-tight font-extrabold tracking-tight text-balance text-slate-900 md:text-4xl"
+            itemprop="headline"
+          >
+            {title}
+          </h1>
+          <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-slate-300 pb-4 text-sm text-slate-600">
+            <time datetime={dateTime} itemprop="datePublished">
+              {getFormattedDate({ date: pubDate })}
+            </time>
+            <span aria-hidden="true">·</span>
+            <span>{readingTime} min read</span>
+            {tags && tags.length > 0 && (
+              <>
+                <span aria-hidden="true">·</span>
+                <ul class="flex flex-wrap gap-2" aria-label="Tags">
+                  {tags.map(tag => (
+                    <li>
+                      <a
+                        class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-900 hover:text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+                        href={`/tags/${tag}`}
+                        itemprop="keywords"
+                      >
+                        {`#${tag}`}
+                      </a>
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </header>
 
-      {showHeadings && (
-        <div class="mb-8 block rounded-lg border border-slate-300 bg-slate-100 p-4 md:hidden">
-          <BlogContent headings={headings as Heading[]} />
-        </div>
-      )}
+        {showHeadings && (
+          <div class="mb-8 block rounded-lg border border-slate-300 bg-slate-100 p-4 md:hidden">
+            <BlogContent headings={headings as Heading[]} />
+          </div>
+        )}
 
-      <div class="prose prose-headings:scroll-mt-24 prose-h2:mt-1 prose-a:text-blue-600 hover:prose-a:underline prose-blockquote:mx-4 prose-blockquote:border-l-4 prose-blockquote:border-blue-500 prose-blockquote:bg-slate-100 prose-blockquote:pl-4 prose-code:rounded-sm prose-code:px-2 prose-code:py-1 prose-code:font-mono prose-code:font-medium prose-code:text-blue-600 prose-code:before:content-none! prose-code:after:content-none! prose-img:m-0 prose-pre:text-sm md:prose-blockquote:mx-9 max-w-none">
-        <slot />
+        <div class="prose md:prose-lg prose-slate prose-headings:scroll-mt-24 prose-headings:tracking-tight prose-a:text-blue-600 hover:prose-a:underline prose-blockquote:mx-4 prose-blockquote:border-l-4 prose-blockquote:border-blue-500 prose-blockquote:bg-slate-100 prose-blockquote:pl-4 prose-code:rounded-sm prose-code:px-2 prose-code:py-1 prose-code:font-mono prose-code:font-medium prose-code:text-blue-600 prose-code:before:content-none! prose-code:after:content-none! prose-img:mx-auto prose-img:my-0 prose-img:rounded-lg prose-pre:text-sm max-w-none">
+          <slot />
+        </div>
+        <Me />
       </div>
-      <Me />
     </article>
     <button
       id="topHeader"
