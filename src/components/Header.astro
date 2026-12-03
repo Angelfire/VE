@@ -1,19 +1,201 @@
 ---
+import RssIcon from "@/components/icons/rss.svg"
+
 export interface Props {
   isRootPath: boolean
 }
 
 const { isRootPath } = Astro.props
+
+// The site name is the page heading only on the home page.
+const Logo = isRootPath ? "h1" : "p"
+
+const path = Astro.url.pathname
+const isTags = path.startsWith("/tags")
+// Posts covers the home page, its pagination and every post.
+const isPosts = !isTags && !path.startsWith("/404")
+
+const links = [
+  { label: "Posts", href: "/", active: isPosts },
+  { label: "Tags", href: "/tags", active: isTags },
+  { label: "About", href: "https://srhart.co/", external: true },
+]
+
+const focusRing =
+  "focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none"
 ---
 
-<header class="sticky top-0 z-50 flex items-center justify-between p-4 backdrop-blur-xl lg:px-8">
-  {isRootPath ? (
-    <h1 class="bg-linear-to-r from-pink-600 to-blue-600 bg-clip-text text-3xl font-black text-transparent md:text-5xl">
-      <a href="/">Velocidad de Escape</a>
-    </h1>
-  ) : (
-    <h2 class="bg-linear-to-r from-pink-600 to-blue-600 bg-clip-text text-3xl font-black text-transparent md:text-5xl">
-      <a href="/">Velocidad de Escape</a>
-    </h2>
-  )}
+<header
+  class="sticky top-0 z-50 border-b border-slate-200/80 bg-white/80 backdrop-blur-xl"
+  data-site-header
+>
+  <div class="flex items-center justify-between gap-4 px-4 py-3 lg:px-8">
+    <Logo class="bg-linear-to-r from-pink-600 to-blue-600 bg-clip-text text-[22px] leading-none font-black tracking-tight text-transparent md:text-3xl">
+      <a class:list={["rounded-sm", focusRing]} href="/">
+        Velocidad de Escape
+      </a>
+    </Logo>
+
+    <!-- Desktop navigation -->
+    <nav aria-label="Main" class="hidden md:block">
+      <ul class="flex items-center gap-1">
+        {links.map(({ label, href, active, external }) => (
+          <li>
+            <a
+              class:list={[
+                "relative inline-flex items-center rounded-lg px-3 py-1.5 text-sm font-medium transition-colors hover:bg-slate-100 hover:text-slate-900",
+                active
+                  ? "font-semibold text-slate-900 after:absolute after:inset-x-3 after:-bottom-px after:h-0.5 after:rounded-full after:bg-linear-to-r after:from-pink-600 after:to-blue-600"
+                  : "text-slate-600",
+                focusRing,
+              ]}
+              href={href}
+              aria-current={active ? "page" : undefined}
+              {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
+            >
+              {label}
+            </a>
+          </li>
+        ))}
+        <li>
+          <a
+            class:list={[
+              "inline-flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-sm font-medium text-slate-600 transition-colors hover:bg-slate-100 hover:text-slate-900 [&_svg]:h-4 [&_svg]:w-4",
+              focusRing,
+            ]}
+            href="/rss.xml"
+            title="RSS feed"
+          >
+            <RssIcon aria-hidden="true" />
+            RSS
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <!-- Mobile menu toggle -->
+    <button
+      class:list={[
+        "group inline-flex h-10 w-10 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-900 md:hidden",
+        focusRing,
+      ]}
+      type="button"
+      aria-label="Open menu"
+      aria-expanded="false"
+      aria-controls="mobile-menu"
+      data-menu-toggle
+    >
+      <svg
+        class="h-5 w-5 group-aria-expanded:hidden"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M4 7h16M4 12h16M4 17h16"></path>
+      </svg>
+      <svg
+        class="hidden h-5 w-5 group-aria-expanded:block"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        stroke-width="2"
+        stroke-linecap="round"
+        aria-hidden="true"
+      >
+        <path d="M6 6l12 12M18 6L6 18"></path>
+      </svg>
+    </button>
+  </div>
+
+  <!-- Mobile menu panel -->
+  <nav
+    id="mobile-menu"
+    aria-label="Main"
+    class="absolute inset-x-0 top-full border-b border-slate-200 bg-white px-2 pt-1.5 pb-3 shadow-[0_12px_24px_-12px_rgb(15_23_42/0.25)] md:hidden"
+    hidden
+    data-menu-panel
+  >
+    <ul>
+      {links.map(({ label, href, active, external }) => (
+        <li>
+          <a
+            class:list={[
+              "flex min-h-11 items-center justify-between rounded-lg px-3 text-base text-slate-900",
+              active
+                ? "bg-slate-100 font-bold before:mr-2.5 before:h-4.5 before:w-0.75 before:rounded-full before:bg-linear-to-b before:from-pink-600 before:to-blue-600"
+                : "font-medium",
+              focusRing,
+            ]}
+            href={href}
+            aria-current={active ? "page" : undefined}
+            {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
+          >
+            <span class="flex-1">{label}</span>
+            <span class="text-sm text-slate-400" aria-hidden="true">
+              {external ? "↗" : "→"}
+            </span>
+          </a>
+        </li>
+      ))}
+      <li class="mx-3 my-1.5 h-px bg-slate-200" role="presentation"></li>
+      <li>
+        <a
+          class:list={[
+            "flex min-h-11 items-center justify-between rounded-lg px-3 text-base font-medium text-slate-900",
+            focusRing,
+          ]}
+          href="/rss.xml"
+        >
+          <span class="flex-1">RSS feed</span>
+          <span class="text-sm text-slate-400" aria-hidden="true">
+            ↗
+          </span>
+        </a>
+      </li>
+    </ul>
+  </nav>
 </header>
+
+<script>
+  // Mobile menu. Listeners are delegated on the document, so they keep working
+  // after <ClientRouter /> swaps the page (and the header) on navigation.
+  function getMenu() {
+    const toggle = document.querySelector<HTMLButtonElement>("[data-menu-toggle]")
+    const panel = document.querySelector<HTMLElement>("[data-menu-panel]")
+    return toggle && panel ? { toggle, panel } : null
+  }
+
+  function setOpen(open: boolean, { restoreFocus = false } = {}) {
+    const menu = getMenu()
+    if (!menu) return
+
+    menu.panel.hidden = !open
+    menu.toggle.setAttribute("aria-expanded", String(open))
+    menu.toggle.setAttribute("aria-label", open ? "Close menu" : "Open menu")
+    if (restoreFocus) menu.toggle.focus()
+  }
+
+  const isOpen = () => getMenu()?.toggle.getAttribute("aria-expanded") === "true"
+
+  document.addEventListener("click", event => {
+    const target = event.target as Element | null
+    if (target?.closest("[data-menu-toggle]")) {
+      setOpen(!isOpen())
+    } else if (isOpen() && !target?.closest("[data-menu-panel]")) {
+      // Click outside the panel.
+      setOpen(false)
+    }
+  })
+
+  document.addEventListener("keydown", event => {
+    if (event.key === "Escape" && isOpen()) setOpen(false, { restoreFocus: true })
+  })
+
+  // Close it if the viewport grows past the mobile breakpoint.
+  window.matchMedia("(min-width: 48rem)").addEventListener("change", event => {
+    if (event.matches) setOpen(false)
+  })
+</script>

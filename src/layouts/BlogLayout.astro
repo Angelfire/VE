@@ -33,8 +33,14 @@ const { article, description, isRootPath = false, slug, title } = Astro.props
   </head>
   <body class="text-slate-800 antialiased">
     <div class="flex min-h-screen flex-col">
+      <a
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:rounded-lg focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        href="#main"
+      >
+        Skip to content
+      </a>
       <Header isRootPath={isRootPath} />
-      <main class="mt-6 flex w-full flex-1 flex-col md:mt-12">
+      <main id="main" class="mt-6 flex w-full flex-1 flex-col md:mt-12">
         <slot />
       </main>
       <Footer />
