@@ -5,6 +5,8 @@ import sitemap from "@astrojs/sitemap"
 
 import tailwindcss from "@tailwindcss/vite"
 
+import { codeWindow } from "./src/lib/codeWindow"
+
 // https://astro.build/config
 export default defineConfig({
   site: "https://velocidadescape.com/",
@@ -17,6 +19,7 @@ export default defineConfig({
     shikiConfig: {
       theme: "one-dark-pro",
       wrap: true,
+      transformers: [codeWindow],
     },
   },
 
