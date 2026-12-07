@@ -12,13 +12,11 @@ const { isRootPath } = Astro.props
 const Logo = isRootPath ? "h1" : "p"
 
 const path = Astro.url.pathname
-const isTags = path.startsWith("/tags")
-// Posts covers the home page, its pagination and every post.
-const isPosts = !isTags && !path.startsWith("/404")
+// Posts covers the home page, its pagination, tag pages and every post.
+const isPosts = !path.startsWith("/404")
 
 const links = [
   { label: "Posts", href: "/", active: isPosts },
-  { label: "Tags", href: "/tags", active: isTags },
   { label: "About", href: "https://srhart.co/", external: true },
 ]
 ---
