@@ -1,20 +1,7 @@
-<svg
-  xmlns="http://www.w3.org/2000/svg"
-  width="24"
-  height="24"
-  viewBox="0 0 24 24"
-  fill="none"
-  stroke="currentColor"
-  stroke-width="2"
-  stroke-linecap="round"
-  stroke-linejoin="round"
-  class="h-4"
->
-  <path d="M17 11h1a3 3 0 0 1 0 6h-1"></path>
-  <path d="M9 12v6"></path>
-  <path d="M13 12v6"></path>
-  <path
-    d="M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5Z"
-  ></path>
-  <path d="M5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"></path>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 10 8" width="20" height="16" shape-rendering="crispEdges">
+  <path fill="#242923" d="M1 0h2v1H1zM4 0h2v1H4zM0 1h1v1H0zM3 1h1v1H3zM6 1h1v1H6zM0 2h1v1H0zM6 2h3v1H6zM0 3h1v1H0zM6 3h1v1H6zM9 3h1v1H9zM0 4h1v1H0zM6 4h1v1H6zM9 4h1v1H9zM0 5h1v1H0zM6 5h1v1H6zM9 5h1v1H9zM0 6h1v1H0zM6 6h3v1H6zM0 7h7v1H0z" />
+  <path fill="#fffdf5" d="M1 1h2v1H1zM4 1h2v1H4zM1 2h5v1H1z" />
+  <path fill="#ffdf20" d="M1 3h1v1H1zM1 4h1v1H1z" />
+  <path fill="#f0b100" d="M2 3h3v1H2zM2 4h3v1H2zM1 5h4v1H1zM1 6h4v1H1z" />
+  <path fill="#d08700" d="M5 3h1v1H5zM5 4h1v1H5zM5 5h1v1H5zM5 6h1v1H5z" />
 </svg>
