@@ -1,43 +1,40 @@
 ---
 import { getCollection } from "astro:content"
 
-import { getUniqueTags, getUniqueTagsWithCount, sortMDByDate } from "@/lib/blogPosts"
+import BlogLayout from "@/layouts/BlogLayout.astro"
+import Aside from "@/components/Aside.astro"
+
+import { getUniqueTagsWithCount, sortMDByDate } from "@/lib/blogPosts"
 import { tagHref } from "@/lib/tags"
 
 const posts = sortMDByDate(await getCollection("blog"))
-const tagsCount = getUniqueTagsWithCount(posts)
-const tags = getUniqueTags(posts)
-
-import BlogLayout from "@/layouts/BlogLayout.astro"
-import Aside from "@/components/Aside.astro"
+const tagsCount = Object.entries(getUniqueTagsWithCount(posts))
 ---
 
 <BlogLayout title="Velocidad de Escape - All Tags" description="All Tags from Velocidad de Escape">
-  <div class="container mx-auto mb-16 px-4">
-    <div class="flex flex-wrap pt-4">
-      <Aside tags={tags} />
-      <div class="w-full lg:w-3/4 lg:pl-8 xl:pl-12">
-        <section>
-          <h1 class="mb-4 text-2xl font-semibold">Tags.</h1>
-          <ul class="flex flex-col gap-2">
-            {Object.entries(tagsCount).map(([tag, val], index) => (
-              <li class="flex gap-5 text-sm text-slate-900">
-                <span>{`/${String(index + 1).padStart(2, "0")}`}</span>
-                <div>
-                  <a
-                    class="underline hover:no-underline"
-                    href={tagHref(tag)}
-                    title={`View posts with the tag: ${tag}`}
-                  >
-                    {`#${tag}`}
-                  </a>
-                  - {val} Post{val > 1 && "s"}
-                </div>
-              </li>
-            ))}
-          </ul>
-        </section>
-      </div>
-    </div>
+  <div class="mx-auto mb-16 grid w-full max-w-6xl gap-10 px-4 md:grid-cols-[15.5em_minmax(0,1fr)] md:gap-12 md:px-8 lg:gap-14">
+    <Aside />
+    <section>
+      <h1 class="title-tight mb-3 text-[30px]">
+        Tags<span class="text-accent">.</span>
+      </h1>
+      <ul class="meta-mono border-t border-line text-sm">
+        {tagsCount.map(([tag, count], index) => (
+          <li>
+            <a
+              class="grid grid-cols-[3em_minmax(0,1fr)_auto] items-baseline gap-3 border-b border-line px-1.5 py-3 no-underline hover:bg-key"
+              href={tagHref(tag)}
+              title={`View posts with the tag: ${tag}`}
+            >
+              <span class="text-muted">{`/${String(index + 1).padStart(2, "0")}`}</span>
+              <span class="text-base">{`#${tag}`}</span>
+              <span class="text-muted">
+                {count} post{count === 1 ? "" : "s"}
+              </span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
   </div>
 </BlogLayout>

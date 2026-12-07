@@ -19,15 +19,15 @@ const titleId = `${id}-title`
 ---
 
 <nav aria-labelledby={titleId} data-toc>
-  <h2 id={titleId} class="mb-2 text-lg font-semibold text-slate-900">
-    Table of Contents
+  <h2 id={titleId} class="meta-mono mb-2 text-[11px] tracking-[0.085em] text-muted uppercase">
+    Contents
   </h2>
-  <ul class="border-l border-slate-200">
+  <ul class="border-l border-line">
     {items.map(heading => (
       <li>
         <a
           class:list={[
-            "-ml-px block border-l-2 border-transparent py-1 pr-1 text-slate-600 transition-colors hover:border-slate-400 hover:text-slate-900 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none aria-[current=true]:border-blue-600 aria-[current=true]:font-medium aria-[current=true]:text-blue-700",
+            "-ml-px block border-l-2 border-transparent py-1 pr-1 text-secondary no-underline transition-colors hover:border-muted hover:text-ink aria-[current=true]:border-accent aria-[current=true]:font-medium aria-[current=true]:text-ink",
             heading.depth === 3 ? "pl-6" : "pl-3",
           ]}
           href={`#${heading.slug}`}

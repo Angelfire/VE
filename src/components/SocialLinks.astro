@@ -8,17 +8,18 @@ interface Props {
 const { class: className } = Astro.props
 ---
 
-<ul class:list={["flex gap-3", className]}>
-  {SOCIAL_LINKS.map(({ label, href, icon: Icon, external }) => (
+<ul class:list={["flex flex-wrap gap-1.5", className]}>
+  {SOCIAL_LINKS.map(({ name, label, href, external }) => (
     <li>
       <a
-        aria-label={label}
-        class="inline-flex w-5 items-center justify-center rounded-sm hover:opacity-60 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
+        class="keycap min-h-8 px-2.5 text-xs"
         href={href}
         title={label}
+        aria-label={label}
         {...(external ? { rel: "noreferrer", target: "_blank" } : {})}
       >
-        <Icon />
+        {name}
+        {external && <span aria-hidden="true">↗</span>}
       </a>
     </li>
   ))}

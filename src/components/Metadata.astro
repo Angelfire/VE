@@ -18,8 +18,8 @@ const { article, description, title, slug } = Astro.props
 <!-- Global Metadata -->
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width,initial-scale=1" />
-<!-- <link rel="icon" type="image/svg+xml" href="/favicon.svg" /> -->
-<link rel="icon" type="image/x-icon" href="/favicon.ico" />
+<link rel="icon" href="/favicon.ico" sizes="32x32" />
+<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
 
 <!-- Canonical URL -->
 <link rel="canonical" href={canonicalURL} />
@@ -31,7 +31,7 @@ const { article, description, title, slug } = Astro.props
 <meta name="author" content="Andres Bedoya" />
 
 <!-- Theme Colour -->
-<meta name="theme-color" content="#0F172A" />
+<meta name="theme-color" content="#f7f8f5" />
 
 <!-- Open Graph / Facebook -->
 <meta property="og:type" content={article ? "article" : "website"} />

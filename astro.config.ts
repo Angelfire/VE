@@ -34,23 +34,32 @@ export default defineConfig({
 
   markdown: {
     shikiConfig: {
-      theme: "one-dark-pro",
+      theme: "everforest-dark",
       wrap: true,
       transformers: [codeWindow],
     },
   },
 
-  // Inter, downloaded at build time and served from the site itself.
-  // Same family as the Open Graph images, so the blog and its previews match.
+  // DM Sans (text and titles) and IBM Plex Mono (dates, tags, code, buttons),
+  // downloaded at build time and served from the site itself.
   fonts: [
     {
       provider: fontProviders.fontsource(),
-      name: "Inter",
-      cssVariable: "--font-inter",
-      weights: ["100 900"],
+      name: "DM Sans",
+      cssVariable: "--font-dm-sans",
+      weights: ["100 1000"],
       styles: ["normal", "italic"],
       subsets: ["latin", "latin-ext"],
-      fallbacks: ["ui-sans-serif", "system-ui", "sans-serif"],
+      fallbacks: ["Arial", "ui-sans-serif", "system-ui", "sans-serif"],
+    },
+    {
+      provider: fontProviders.fontsource(),
+      name: "IBM Plex Mono",
+      cssVariable: "--font-plex-mono",
+      weights: [400, 500],
+      styles: ["normal"],
+      subsets: ["latin", "latin-ext"],
+      fallbacks: ["ui-monospace", "monospace"],
     },
   ],
 

@@ -1,11 +1,11 @@
 ---
 import { getCollection } from "astro:content"
 
-import Emoji from "@/components/icons/emoji.svg"
 import BlogLayout from "@/layouts/BlogLayout.astro"
+import PostRow from "@/components/PostRow.astro"
+import Rocket from "@/components/Rocket.astro"
 
 import { sortMDByDate } from "@/lib/blogPosts"
-import { getFormattedDate } from "@/lib/formatDate"
 
 const latestPosts = sortMDByDate(await getCollection("blog")).slice(0, 5)
 ---
@@ -14,53 +14,34 @@ const latestPosts = sortMDByDate(await getCollection("blog")).slice(0, 5)
   title="Velocidad de Escape - 404 You found a missing page!"
   description="Oops! It looks like this page is lost in space!"
 >
-  <div class="container mx-auto mb-16 px-4">
-    <div class="flex flex-col items-center gap-3 text-center">
-      <Emoji aria-hidden="true" />
-      <h1 class="text-8xl font-black tracking-tight text-slate-400 md:text-9xl">404</h1>
-      <p class="text-2xl font-semibold text-slate-900 md:text-3xl">
-        Oops! This page is lost in space.
+  <div class="mx-auto mb-16 w-full max-w-[43.75rem] px-4">
+    <div class="flex flex-col items-start gap-3">
+      <Rocket class="size-12 rotate-45" />
+      <h1 class="text-[88px] leading-[0.9] font-bold tracking-[-0.085em] md:text-[120px]">
+        404<span class="text-accent">.</span>
+      </h1>
+      <p class="text-2xl font-semibold tracking-[-0.04em] md:text-3xl">
+        This page is lost in space.
       </p>
-      <p class="text-slate-600">
+      <p class="text-secondary">
         It may have moved or never existed. Here is what I've written lately.
       </p>
     </div>
 
-    <section class="mx-auto mt-12 max-w-[42rem]" aria-labelledby="latest-posts">
-      <h2 id="latest-posts" class="mb-4 text-xl font-bold text-slate-900">
-        Latest posts
+    <section class="mt-10" aria-labelledby="latest-posts">
+      <h2 id="latest-posts" class="title-tight mb-3 text-2xl">
+        Latest posts<span class="text-accent">.</span>
       </h2>
-      <ul class="divide-y divide-slate-200 border-y border-slate-200">
-        {latestPosts.map(({ data: { slug, title, pubDate } }) => (
-          <li>
-            <a
-              class="group flex flex-col gap-1 py-4 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none sm:flex-row sm:items-baseline sm:gap-6"
-              href={`/${slug}`}
-            >
-              <time
-                class="shrink-0 text-xs text-slate-500 sm:w-24"
-                datetime={new Date(pubDate).toISOString()}
-              >
-                {getFormattedDate({ date: pubDate })}
-              </time>
-              <span class="font-semibold text-slate-900 group-hover:text-blue-600 group-hover:underline">
-                {title}
-              </span>
-            </a>
-          </li>
+      <ul class="border-t border-line">
+        {latestPosts.map(({ data: { slug, title, pubDate, tags } }) => (
+          <PostRow slug={slug} title={title} pubDate={pubDate} tags={tags} />
         ))}
       </ul>
-      <div class="mt-8 flex justify-center gap-3">
-        <a
-          class="rounded-lg bg-slate-900 px-4 py-2.5 text-sm font-medium text-white hover:bg-slate-700"
-          href="/"
-        >
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a class="btn-accent min-h-10 px-4 text-[13px] no-underline" href="/">
           Go to homepage
         </a>
-        <a
-          class="rounded-lg border border-slate-300 px-4 py-2.5 text-sm font-medium text-slate-700 hover:border-slate-900"
-          href="/tags"
-        >
+        <a class="keycap min-h-10 px-4 text-[13px]" href="/tags">
           Browse tags
         </a>
       </div>
