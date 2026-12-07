@@ -29,19 +29,20 @@ const { article, description, isRootPath = false, slug, title } = Astro.props
 <html lang="en">
   <head>
     <Metadata title={title} description={description} slug={slug} article={article} />
-    <Font cssVariable="--font-inter" preload={[{ subset: "latin", style: "normal" }]} />
+    <Font cssVariable="--font-dm-sans" preload={[{ subset: "latin", style: "normal" }]} />
+    <Font cssVariable="--font-plex-mono" preload={[{ subset: "latin", weight: 500 }]} />
     <ClientRouter />
   </head>
-  <body class="text-slate-800 antialiased">
+  <body class="bg-paper text-ink antialiased">
     <div class="flex min-h-screen flex-col">
       <a
-        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:rounded-lg focus:bg-slate-900 focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-white"
+        class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-60 focus:rounded-[3px] focus:bg-ink focus:px-4 focus:py-2 focus:text-sm focus:font-medium focus:text-paper"
         href="#main"
       >
         Skip to content
       </a>
       <Header isRootPath={isRootPath} />
-      <main id="main" class="mt-6 flex w-full flex-1 flex-col md:mt-12">
+      <main id="main" class="flex w-full flex-1 flex-col pt-8 md:pt-10">
         <slot />
       </main>
       <Footer />

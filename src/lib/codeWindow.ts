@@ -1,5 +1,5 @@
 // Shiki transformer that wraps each code block in a "window" frame:
-// traffic-light dots, the language label and a copy button.
+// the language label and a copy button.
 // The copy behaviour lives in src/scripts/copyCode.ts.
 
 import type { ShikiConfig } from "astro"
@@ -47,18 +47,10 @@ const LANGUAGE_LABELS: Record<string, string> = {
 
 const getLabel = (lang: string | undefined) => (lang && LANGUAGE_LABELS[lang]) || lang || "Text"
 
-const dot = (color: "red" | "yellow" | "green") =>
-  el("span", { className: ["code-window__dot", `code-window__dot--${color}`] })
-
 export const codeWindow: ShikiTransformer = {
   name: "code-window",
   root(root) {
     const header = el("div", { className: ["code-window__header"] }, [
-      el("div", { className: ["code-window__dots"], ariaHidden: "true" }, [
-        dot("red"),
-        dot("yellow"),
-        dot("green"),
-      ]),
       el("span", { className: ["code-window__lang"] }, [text(getLabel(this.options.lang))]),
       el(
         "button",

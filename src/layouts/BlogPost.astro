@@ -1,9 +1,9 @@
 ---
 import BlogLayout from "@/layouts/BlogLayout.astro"
 
-import Airplane from "@/components/icons/airplane.svg"
 import BlogContent from "@/components/BlogContent.astro"
 import Me from "@/components/Me.astro"
+import Rocket from "@/components/Rocket.astro"
 
 import { getFormattedDate } from "@/lib/formatDate"
 import { tagHref } from "@/lib/tags"
@@ -14,8 +14,16 @@ interface Heading {
   text: string
 }
 
+interface Neighbor {
+  slug: string
+  title: string
+}
+
 interface Props {
   description: string
+  /** Newer and older posts, for the navigation at the end. */
+  newer?: Neighbor
+  older?: Neighbor
   headings?: Heading[]
   title: string
   pubDate: Date
@@ -25,11 +33,23 @@ interface Props {
   tags?: string[]
 }
 
-const { description, pubDate, updatedDate, readingTime, slug, title, headings, tags } = Astro.props
+const {
+  description,
+  newer,
+  older,
+  pubDate,
+  updatedDate,
+  readingTime,
+  slug,
+  title,
+  headings,
+  tags,
+} = Astro.props
 
 // The table of contents lists h2 and h3 only.
 const tocHeadings = (headings ?? []).filter(({ depth }) => depth === 2 || depth === 3)
 const showHeadings = tocHeadings.length > 0
+const primaryTag = tags?.[0]
 
 // Structured data for search engines (schema.org BlogPosting).
 const canonicalURL = new URL(Astro.url.pathname, Astro.site)
@@ -60,84 +80,118 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, "\\u003c")
   <script type="application/ld+json" set:html={jsonLdHtml} />
   <!-- Reading progress, filled by the script below. -->
   <div
-    class="pointer-events-none fixed inset-x-0 top-0 z-60 h-0.5 origin-left bg-linear-to-r from-pink-600 to-blue-600"
+    class="pointer-events-none fixed inset-x-0 top-0 z-60 h-0.5 origin-left bg-accent"
     style="transform: scaleX(0)"
     aria-hidden="true"
     data-reading-progress
   ></div>
 
-  <div class="mx-auto flex w-full max-w-5xl gap-10 px-4">
+  <div class="mx-auto flex w-full max-w-6xl gap-12 px-4 md:px-8">
     {showHeadings && (
-      <aside class="sticky top-24 hidden h-fit max-h-[calc(100vh-8rem)] w-52 shrink-0 overflow-y-auto py-4 pr-2 text-sm leading-6 md:block">
+      <aside class="sticky top-24 hidden h-fit max-h-[calc(100vh-8rem)] w-52 shrink-0 overflow-y-auto py-2 pr-2 text-sm leading-6 lg:block">
         <BlogContent headings={tocHeadings} id="toc-desktop" />
       </aside>
     )}
 
-    <article class="min-w-0 flex-1" data-post>
-      <div class="mx-auto max-w-[42rem]">
-        <header class="mb-10" id="header">
+    <article class="mb-16 min-w-0 flex-1" data-post>
+      <div class="mx-auto max-w-[43.75rem]">
+        <header class="mb-8" id="header">
+          <p class="meta-mono text-[12.5px] text-muted">
+            <a class="no-underline hover:underline" href="/">
+              posts
+            </a>
+            {" / "}
+            {primaryTag && (
+              <>
+                <a class="no-underline hover:underline" href={tagHref(primaryTag)}>
+                  {primaryTag.toLowerCase()}
+                </a>
+                {" /"}
+              </>
+            )}
+          </p>
           <h1
-            class="text-3xl leading-tight font-extrabold tracking-tight text-balance text-slate-900 focus:outline-none md:text-4xl"
+            class="mt-3.5 text-[34px] leading-none font-bold tracking-[-0.065em] text-balance focus:outline-none md:text-5xl"
             tabindex="-1"
           >
             {title}
+            <span class="text-accent">.</span>
           </h1>
-          <div class="mt-4 flex flex-wrap items-center gap-x-3 gap-y-2 border-b border-slate-300 pb-4 text-sm text-slate-600">
-            <time datetime={pubDate.toISOString()}>{getFormattedDate({ date: pubDate })}</time>
+          <div class="meta-mono mt-5 flex flex-wrap items-center gap-x-4.5 gap-y-1.5 border-y border-line py-2.5 text-[12.5px] text-muted">
+            <time class="text-ink" datetime={pubDate.toISOString()}>
+              {getFormattedDate({ date: pubDate })}
+            </time>
             {updatedDate && (
-              <>
-                <span aria-hidden="true">·</span>
-                <span>
-                  Updated{" "}
-                  <time datetime={updatedDate.toISOString()}>
-                    {getFormattedDate({ date: updatedDate })}
-                  </time>
-                </span>
-              </>
+              <span>
+                updated{" "}
+                <time datetime={updatedDate.toISOString()}>
+                  {getFormattedDate({ date: updatedDate })}
+                </time>
+              </span>
             )}
-            <span aria-hidden="true">·</span>
             <span>{readingTime} min read</span>
             {tags && tags.length > 0 && (
-              <>
-                <span aria-hidden="true">·</span>
-                <ul class="flex flex-wrap gap-2" aria-label="Tags">
-                  {tags.map(tag => (
-                    <li>
-                      <a
-                        class="rounded-full bg-slate-100 px-2.5 py-0.5 text-xs font-medium text-slate-700 transition-colors hover:bg-slate-900 hover:text-white focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:outline-none"
-                        href={tagHref(tag)}
-                      >
-                        {`#${tag}`}
-                      </a>
-                    </li>
-                  ))}
-                </ul>
-              </>
+              <ul class="flex flex-wrap gap-3" aria-label="Tags">
+                {tags.map(tag => (
+                  <li>
+                    <a class="no-underline hover:text-ink hover:underline" href={tagHref(tag)}>
+                      {`#${tag.toLowerCase()}`}
+                    </a>
+                  </li>
+                ))}
+              </ul>
             )}
           </div>
         </header>
 
         {showHeadings && (
-          <div class="mb-8 block rounded-lg border border-slate-300 bg-slate-100 p-4 md:hidden">
+          <div class="mb-8 block rounded-[5px] border border-line bg-well p-4 lg:hidden">
             <BlogContent headings={tocHeadings} id="toc-mobile" />
           </div>
         )}
 
-        <div class="prose md:prose-lg prose-slate prose-headings:scroll-mt-24 prose-headings:tracking-tight prose-a:text-blue-600 hover:prose-a:underline prose-blockquote:mx-4 prose-blockquote:border-l-4 prose-blockquote:border-blue-500 prose-blockquote:bg-slate-100 prose-blockquote:pl-4 prose-img:mx-auto prose-img:my-0 prose-img:rounded-lg prose-pre:text-sm max-w-none">
+        <div class="prose md:prose-lg prose-headings:scroll-mt-24 prose-img:mx-auto prose-img:my-0 prose-pre:text-sm max-w-none">
           <slot />
         </div>
         <Me />
+
+        {(newer || older) && (
+          <nav class="mt-8 grid gap-3 sm:grid-cols-2" aria-label="More posts">
+            {older ? (
+              <a
+                class="keycap flex-col items-start! gap-0.5 px-3.5 py-3 font-sans tracking-normal"
+                href={`/${older.slug}`}
+                rel="prev"
+              >
+                <span class="meta-mono text-[11.5px] text-muted">← older</span>
+                <span class="leading-snug font-semibold tracking-[-0.03em]">{older.title}</span>
+              </a>
+            ) : (
+              <span class="max-sm:hidden"></span>
+            )}
+            {newer && (
+              <a
+                class="keycap flex-col items-start! gap-0.5 px-3.5 py-3 font-sans tracking-normal sm:items-end! sm:text-right"
+                href={`/${newer.slug}`}
+                rel="next"
+              >
+                <span class="meta-mono text-[11.5px] text-muted">newer →</span>
+                <span class="leading-snug font-semibold tracking-[-0.03em]">{newer.title}</span>
+              </a>
+            )}
+          </nav>
+        )}
       </div>
     </article>
     <button
       id="topHeader"
-      class="fixed right-4 bottom-6 z-50 flex h-11 w-11 translate-y-28 cursor-pointer items-center justify-center rounded-full border-2 border-transparent bg-slate-300 text-3xl opacity-0 shadow-md transition-all duration-300 hover:border-slate-400 focus-visible:ring-2 focus-visible:ring-blue-500 focus-visible:ring-offset-2 focus-visible:outline-none motion-reduce:transition-none data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:right-8 sm:bottom-20 sm:h-12 sm:w-12"
+      class="keycap fixed right-4 bottom-6 z-50 size-11 translate-y-28 cursor-pointer opacity-0 transition-all duration-300 motion-reduce:transition-none data-[show=true]:translate-y-0 data-[show=true]:opacity-100 sm:right-8 sm:bottom-20 sm:size-12"
       type="button"
       aria-label="Back to top"
       data-show="false"
       inert
     >
-      <Airplane aria-hidden="true" />
+      <Rocket class="size-6" />
     </button>
   </div>
 </BlogLayout>

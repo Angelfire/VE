@@ -3,20 +3,33 @@ import { type CollectionEntry, getCollection, render } from "astro:content"
 
 import BlogPost from "@/layouts/BlogPost.astro"
 
+import { sortMDByDate } from "@/lib/blogPosts"
 import { getReadingTime } from "@/lib/readingTime"
 
-type Props = CollectionEntry<"blog">
+interface Neighbor {
+  slug: string
+  title: string
+}
+
+interface Props {
+  post: CollectionEntry<"blog">
+  newer?: Neighbor
+  older?: Neighbor
+}
 
 export async function getStaticPaths() {
-  const posts = await getCollection("blog")
+  // Newest first: the previous entry is the newer post, the next one the older.
+  const posts = sortMDByDate(await getCollection("blog"))
+  const neighbor = (post?: CollectionEntry<"blog">) =>
+    post ? { slug: post.data.slug, title: post.data.title } : undefined
 
-  return posts.flatMap(post => ({
+  return posts.map((post, index) => ({
     params: { slug: post.data.slug },
-    props: post,
+    props: { post, newer: neighbor(posts[index - 1]), older: neighbor(posts[index + 1]) },
   }))
 }
 
-const post = Astro.props
+const { post, newer, older } = Astro.props
 
 const {
   body,
@@ -32,6 +45,8 @@ const { Content } = await render(post)
 
 <BlogPost
   description={description}
+  newer={newer}
+  older={older}
   pubDate={pubDate}
   updatedDate={updatedDate}
   readingTime={getReadingTime(body)}

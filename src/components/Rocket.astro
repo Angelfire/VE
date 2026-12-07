@@ -1,0 +1,22 @@
+---
+// Pixel-art rocket: the site's logo, author mark and favicon (public/favicon.svg).
+interface Props {
+  class?: string
+}
+
+const { class: className } = Astro.props
+---
+
+<svg
+  class={className}
+  viewBox="0 0 16 16"
+  shape-rendering="crispEdges"
+  aria-hidden="true"
+  focusable="false"
+>
+  <path fill="#155dfc" d="M7 1h2v1h1v1H6V2h1zM3 9h2v4H3zM11 9h2v4h-2zM7 14h2v1H7z"></path>
+  <path fill="#efe4c9" d="M6 3h4v8H6zM5 5h1v6H5zM10 5h1v6h-1z"></path>
+  <path fill="#162456" d="M7 5h2v2H7zM6 11h4v1H6z"></path>
+  <path fill="#bedbff" d="M7 5h1v1H7z"></path>
+  <path fill="#51a2ff" d="M6 12h4v2H6z"></path>
+</svg>

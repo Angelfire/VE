@@ -6,34 +6,32 @@ import SocialLinks from "@/components/SocialLinks.astro"
 ---
 
 <aside
-  class="my-12 flex flex-col gap-4 rounded-2xl border border-slate-200 bg-slate-50 p-6 sm:flex-row sm:items-start sm:gap-5"
+  class="mt-12 grid grid-cols-[auto_minmax(0,1fr)] gap-4 border-t border-line pt-6 sm:gap-5"
   aria-label="About the author"
 >
   <Image
     src={profile}
     alt="Andrés Bedoya"
-    width={80}
-    height={80}
+    width={72}
+    height={72}
     densities={[1, 2]}
-    class="h-20 w-20 shrink-0 rounded-full ring-2 ring-white"
+    class="size-16 border border-line bg-plate object-cover sm:size-18"
   />
-  <div class="flex flex-col gap-3 text-slate-700">
-    <p class="text-xs font-semibold tracking-wider text-slate-500 uppercase">Written by</p>
-    <p class="-mt-2 text-lg font-bold text-slate-900">Andrés Bedoya</p>
-    <p>
+  <div class="flex flex-col gap-2">
+    <p class="meta-mono text-[11.5px] text-muted">written by</p>
+    <p class="-mt-1.5 text-lg font-bold tracking-[-0.03em]">Andrés Bedoya</p>
+    <p class="text-[15px] text-secondary">
       JavaScript software engineer, internet enthusiast and blogger from an early age. He strongly
       believes in the free culture.
-    </p>
-    <div class="flex flex-wrap items-center gap-x-5 gap-y-3">
       <a
-        class="font-medium text-blue-600 underline hover:no-underline"
+        class="font-medium text-ink decoration-accent"
         href="https://srhart.co/"
         target="_blank"
         rel="noreferrer"
       >
-        Learn more about me →
+        Learn more about me ↗
       </a>
-      <SocialLinks />
-    </div>
+    </p>
+    <SocialLinks class="mt-1" />
   </div>
 </aside>

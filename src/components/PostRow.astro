@@ -1,0 +1,39 @@
+---
+import PostExcerpt from "@/components/PostExcerpt.astro"
+
+import { getFormattedDate } from "@/lib/formatDate"
+
+interface Props {
+  slug: string
+  title: string
+  pubDate: Date
+  tags?: string[]
+  /** Markdown body; when given, a short plain-text excerpt is shown. */
+  body?: string
+  headingLevel?: "h2" | "h3"
+}
+
+const { slug, title, pubDate, tags = [], body, headingLevel: Heading = "h2" } = Astro.props
+---
+
+<li class="grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-4 gap-y-1 border-b border-line py-3.5 sm:grid-cols-[7.5em_minmax(0,1fr)_auto]">
+  <time
+    class="meta-mono text-[12.5px] whitespace-nowrap text-muted"
+    datetime={pubDate.toISOString()}
+  >
+    {getFormattedDate({ date: pubDate })}
+  </time>
+  <Heading class="col-span-full text-[17px] leading-snug font-semibold tracking-[-0.03em] sm:col-span-1 sm:text-lg">
+    <a class="decoration-line hover:decoration-accent" href={`/${slug}`}>
+      {title}
+    </a>
+  </Heading>
+  <span class="meta-mono text-right text-[12.5px] text-muted max-sm:row-start-1 max-sm:col-start-2">
+    {tags.map(tag => `#${tag.toLowerCase()}`).join(" ")}
+  </span>
+  {body && (
+    <p class="col-span-full text-[14.5px] text-secondary sm:col-start-2 sm:col-end-3">
+      <PostExcerpt text={body} maxLength={160} />
+    </p>
+  )}
+</li>
