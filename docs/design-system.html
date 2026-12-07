@@ -1,0 +1,301 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Velocidad de Escape Design System</title>
+<link rel="icon" href="../public/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400..800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday reference for one person's blog; calm, exact
+   IDEA the blog's own spec sheet, built with the blog's own parts
+   PICTURE the rocket and the real components, live, at true size
+   COLOUR paper #f7f8f5, ink #242923, olive greys, blue-600 accent, orange only on the terminal
+   TYPE DM Sans + IBM Plex Mono, as on the site
+   LAYOUT a ruled index column beside each section's content; one column on phones */
+:root{color-scheme:light;
+--paper:#f7f8f5;--ink:#242923;--sec:#51594f;--muted:#596353;--line:#cbd0c7;--plate:#e9ede5;--well:#edefe9;--key:#e1e6dc;--keycap:#343c32;--shadow:#c0c6ba;
+--accent:oklch(54.6% .245 262.881);--accent-hover:oklch(62.3% .214 259.815);--accent-edge:oklch(48.8% .243 264.376);--accent-shade:oklch(42.4% .199 265.638);--accent-light:oklch(70.7% .165 254.624);
+--term:#242923;--mono:"IBM Plex Mono",ui-monospace,monospace}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "DM Sans",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol,figure{margin:0}
+a{color:inherit;text-underline-offset:.17em;text-decoration-color:var(--accent)}
+code,.mono{font-family:var(--mono);font-weight:500;letter-spacing:-.03em}
+code{font-size:.9em}
+.wrap{max-width:1120px;margin-inline:auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.dot{color:var(--accent)}
+.mast{border-bottom:1px solid var(--line)}
+.mast .wrap{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:64px}
+.brand{display:flex;align-items:center;gap:10px;font:500 16px/1 var(--mono);letter-spacing:-.075em}
+.brand span span{color:var(--muted)}
+.brand svg{width:28px;height:28px}
+.mast small{font:500 12px var(--mono);color:var(--muted)}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:40px;align-items:end;padding-block:40px 34px}
+.intro h1{font-size:clamp(44px,7vw,76px);line-height:.92;font-weight:740;letter-spacing:-.085em;margin-left:-.04em}
+.intro p{margin-top:16px;font-size:18px;color:var(--sec);max-width:58ch}
+.plate{position:relative;width:200px;aspect-ratio:1;border:1px solid var(--line);border-radius:5px;background:var(--plate) radial-gradient(#bfc7b6 .7px,transparent .85px) 0 0/9px 9px;box-shadow:0 2px 0 var(--shadow);display:grid;place-items:center}
+.plate svg{width:112px;height:112px}
+.plate .lbl{position:absolute;top:10px;left:12px;font:500 11px var(--mono);color:var(--muted)}
+.rules{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-block:1px solid var(--line)}
+.rules div{padding:16px 16px 18px 0;font-size:14.5px;color:var(--sec)}
+.rules div+div{padding-left:16px;border-left:1px solid var(--line)}
+.rules b{display:block;color:var(--ink);font-size:16px;letter-spacing:-.03em;margin-bottom:2px}
+.sec{display:grid;grid-template-columns:minmax(0,13em) minmax(0,1fr);gap:36px;padding-block:36px;border-bottom:1px solid var(--line)}
+.sec>header h2{font-size:30px;line-height:1.1;font-weight:690;letter-spacing:-.06em}
+.sec>header p{margin-top:8px;font-size:14.5px;color:var(--sec)}
+.sec>header code{font-size:12.5px}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:14.5px}
+th{text-align:left;font:500 12px var(--mono);color:var(--muted);padding:0 12px 8px 0;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px 9px 0;border-bottom:1px solid var(--line);vertical-align:middle}
+td code{white-space:nowrap}
+td.u{color:var(--sec)}
+.sw{display:flex;align-items:center;gap:10px;white-space:nowrap}
+.sw i{flex:none;width:26px;height:26px;border:1px solid var(--line);border-radius:3px}
+.sub{font:500 12px var(--mono);color:var(--muted);margin:26px 0 10px}
+.sub:first-child{margin-top:0}
+.spec{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,14em);gap:4px 20px;align-items:baseline;padding-block:14px;border-bottom:1px solid var(--line)}
+.spec:first-child{padding-top:0}
+.spec small{font:500 12px/1.5 var(--mono);color:var(--muted);letter-spacing:-.02em}
+.comp{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.card{border:1px solid var(--line);border-radius:5px;padding:16px;background:var(--paper)}
+.card.wide{grid-column:1/-1}
+.card h3{font-size:17px;font-weight:650;letter-spacing:-.03em}
+.card .cls{font:500 12px var(--mono);color:var(--muted);margin:2px 0 14px}
+.card p.n{margin-top:12px;font-size:14px;color:var(--sec)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.keycap{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:32px;padding:0 10px;border:1px solid var(--line);border-radius:3px;background:var(--paper);box-shadow:0 2px 0 var(--shadow);font:500 12px var(--mono);letter-spacing:-.03em;text-decoration:none;color:var(--ink);cursor:pointer}
+.keycap:hover{border-color:var(--muted)}
+.keycap:active{translate:0 1px;box-shadow:none}
+.keycap.on{background:var(--keycap);border-color:#272d25;color:#fafbf4}
+.keycap .c{color:var(--muted)}.keycap.on .c{color:var(--key)}
+.btn-accent{display:inline-flex;align-items:center;min-height:40px;padding:0 16px;border:1px solid var(--accent-edge);border-radius:3px;background:var(--accent);box-shadow:inset 0 1px 0 var(--accent-hover),0 2px 0 var(--accent-shade);color:#fff;font:500 13px var(--mono);letter-spacing:-.03em;cursor:pointer}
+.btn-accent:hover{background:var(--accent-hover)}
+.btn-accent:active{translate:0 1px;box-shadow:inset 0 1px 0 var(--accent-hover)}
+.nav{display:flex;gap:22px;font-size:14px;font-weight:600}
+.nav a{text-decoration:none}.nav a:hover{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:currentColor}
+.nav a.on{text-decoration:underline;text-decoration-thickness:2px;text-decoration-color:var(--accent)}
+.tl{list-style:none;padding:0;border-top:1px solid var(--line);font:500 13px var(--mono);letter-spacing:-.03em}
+.tl li{display:grid;grid-template-columns:2.8em minmax(0,1fr) auto;gap:8px;padding:8px 6px;border-bottom:1px solid var(--line);color:var(--sec)}
+.tl li span:first-child,.tl li span:last-child{color:var(--muted)}
+.tl li.on{background:var(--plate);color:var(--ink)}.tl li.on span:first-child{color:var(--accent)}
+.code{border:1px solid #1d211d;border-radius:5px;background:var(--term);color:#d3c6aa;box-shadow:0 3px 0 var(--shadow);overflow:hidden}
+.code .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px 7px 14px;border-bottom:1px solid #3a4138;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a9b2a2}
+.copy{min-width:64px;min-height:30px;padding:0 10px;border:1px solid #f99d5d;border-radius:3px;background:#f58b46;box-shadow:inset 0 1px 0 #ffb77c,0 2px 0 #a9562e;color:#262922;font:500 12px var(--mono);letter-spacing:-.03em;text-transform:none;cursor:pointer}
+.copy:hover{background:#ffa05f}.copy:active{translate:0 1px;box-shadow:inset 0 1px 0 #ffb77c}
+.copy.ok{background:#a7c080;border-color:#9fbf6a;box-shadow:inset 0 1px 0 #c3d9a0,0 2px 0 #5f7a3a}
+.code pre{margin:0;padding:14px 16px;overflow-x:auto;font:500 14px/1.7 var(--mono);letter-spacing:-.02em}
+.k{color:#e67e80}.f{color:#a7c080}.s{color:#dbbc7f}.cm{color:#859289;font-style:italic}
+.prose{font-size:17px;line-height:1.65}
+.prose p{margin-bottom:1em}
+.prose a{font-weight:500;text-decoration-color:var(--accent)}
+.prose :not(pre)>code{padding:1px 5px;border:1px solid var(--line);border-radius:3px;background:var(--well)}
+.prose blockquote{margin:1.25em 0 0;padding-left:16px;border-left:3px solid var(--accent);color:var(--sec)}
+.prose h3{font-size:22px;font-weight:680;letter-spacing:-.05em;margin-bottom:6px}
+.prose h3 a{margin-left:.3em;color:var(--accent);text-decoration:none;font-weight:500}
+.toc{list-style:none;padding:0;border-left:1px solid var(--line);font-size:14px}
+.toc li{margin-left:-1px;padding:4px 0 4px 12px;border-left:2px solid transparent;color:var(--sec)}
+.toc li.on{border-color:var(--accent);color:var(--ink);font-weight:500}
+.toc li.d3{padding-left:24px}
+.post{list-style:none;padding:0;border-top:1px solid var(--line)}
+.post li{display:grid;grid-template-columns:7.5em minmax(0,1fr) auto;gap:4px 16px;align-items:baseline;padding:13px 0;border-bottom:1px solid var(--line)}
+.post time,.post .t{font:500 12.5px var(--mono);color:var(--muted);letter-spacing:-.03em;white-space:nowrap}
+.post a{font-size:18px;font-weight:600;letter-spacing:-.03em;line-height:1.3;text-decoration-color:var(--line)}
+.post a:hover{text-decoration-color:var(--accent)}
+.post p{grid-column:2/3;font-size:14.5px;color:var(--sec)}
+.files li{display:grid;grid-template-columns:minmax(0,17em) minmax(0,1fr);gap:16px;padding:10px 0;border-bottom:1px solid var(--line);font-size:15px;color:var(--sec)}
+.files{list-style:none;padding:0;border-top:1px solid var(--line)}
+.files code{color:var(--ink);overflow-wrap:anywhere}
+.foot{padding-block:22px 34px;font:500 11.5px var(--mono);color:var(--muted)}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+@media(max-width:860px){.sec{grid-template-columns:minmax(0,1fr);gap:18px}.rules{grid-template-columns:repeat(2,minmax(0,1fr))}.rules div:nth-child(3){padding-left:0;border-left:0}.rules div:nth-child(n+3){border-top:1px solid var(--line)}}
+@media(max-width:600px){.intro{grid-template-columns:minmax(0,1fr);gap:22px}.plate{width:150px}.plate svg{width:84px;height:84px}.comp{grid-template-columns:minmax(0,1fr)}.spec{grid-template-columns:minmax(0,1fr)}.post li{grid-template-columns:minmax(0,1fr) auto}.post li a{grid-column:1/-1}.post .t{grid-row:1;grid-column:2;text-align:right}.post p{grid-column:1/-1}.files li{grid-template-columns:minmax(0,1fr);gap:2px}.rules{grid-template-columns:minmax(0,1fr)}.rules div+div{padding-left:0;border-left:0;border-top:1px solid var(--line)}table{font-size:13px}.hide-s{display:none}}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="rk" viewBox="0 0 16 16">
+    <path fill="#155dfc" d="M7 1h2v1h1v1H6V2h1zM3 9h2v4H3zM11 9h2v4h-2zM7 14h2v1H7z"/>
+    <path fill="#efe4c9" d="M6 3h4v8H6zM5 5h1v6H5zM10 5h1v6h-1z"/>
+    <path fill="#162456" d="M7 5h2v2H7zM6 11h4v1H6z"/>
+    <path fill="#bedbff" d="M7 5h1v1H7z"/>
+    <path fill="#51a2ff" d="M6 12h4v2H6z"/>
+  </symbol>
+</svg>
+
+<header class="mast"><div class="wrap">
+  <span class="brand"><svg shape-rendering="crispEdges"><use href="#rk"/></svg><span>velocidadescape<span>.com</span></span></span>
+  <small>branch feat/old-school-redesign</small>
+</div></header>
+
+<main class="wrap">
+  <section class="intro">
+    <div>
+      <h1>Design system<span class="dot">.</span></h1>
+      <p>Reference for the old school redesign: colors, type, reading rhythm and components, as they are in the code. Everything lives in <code>src/styles/global.css</code>; color tokens are Tailwind utilities (<code>bg-paper</code>, <code>text-ink</code>, <code>border-line</code>, <code>text-accent</code>).</p>
+    </div>
+    <figure class="plate" aria-label="The rocket, the blog logo"><span class="lbl">Rocket.astro · 16×16</span><svg shape-rendering="crispEdges"><use href="#rk"/></svg></figure>
+  </section>
+
+  <div class="rules">
+    <div><b>1px rules</b>Every separation is a rule in <code>line</code>. No cards with soft shadows.</div>
+    <div><b>3 to 5px corners</b>3px on buttons and tags, 5px on code boxes and images.</div>
+    <div><b>Hard shadows</b><code>0 2px 0</code> or <code>0 3px 0</code> with no blur, like a key. No gradients.</div>
+    <div><b>One accent</b>Blue on the paper. Orange lives only on the dark terminal.</div>
+  </div>
+
+  <section class="sec" id="color">
+    <header><h2>Color<span class="dot">.</span></h2><p>Tokens in <code>@theme</code>. Light theme only; a dark mode would redefine these values.</p></header>
+    <div>
+      <p class="sub">Base</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Token</th><th>Value</th><th class="hide-s">Use</th></tr></thead>
+        <tbody id="base"></tbody>
+      </table></div>
+      <p class="sub">Accent (Tailwind blue-600 and neighbors)</p>
+      <div class="scroll"><table>
+        <thead><tr><th>Token</th><th>Value</th><th class="hide-s">Use</th></tr></thead>
+        <tbody id="acc"></tbody>
+      </table></div>
+      <p class="sub">Outside the tokens, on purpose</p>
+      <div class="scroll"><table>
+        <tbody id="extra"></tbody>
+      </table></div>
+    </div>
+  </section>
+
+  <section class="sec" id="type">
+    <header><h2>Type<span class="dot">.</span></h2><p>Two families, served from the site with Astro's <code>&lt;Font /&gt;</code>: <code>--font-dm-sans</code> and <code>--font-plex-mono</code>.</p></header>
+    <div>
+      <div class="spec"><span style="font-size:48px;line-height:1;font-weight:700;letter-spacing:-.065em">Result Pattern<span class="dot">.</span></span><small>Post title · DM Sans 700 · 48px (34px mobile) · −0.065em · blue full stop</small></div>
+      <div class="spec"><span style="font-size:30px;line-height:1.1;font-weight:700;letter-spacing:-.06em">Latest posts<span class="dot">.</span></span><small>Section title · <code>.title-tight</code> · 30px · −0.06em</small></div>
+      <div class="spec"><span style="font-size:22px;font-weight:680;letter-spacing:-.05em;line-height:1.15">The Technology Stack</span><small>Post headings · 680 · −0.05em</small></div>
+      <div class="spec"><span style="font-size:18px;font-weight:600;letter-spacing:-.03em">Never use the index for the key in React</span><small>List title · 600 · 18px (17px mobile)</small></div>
+      <div class="spec"><span style="font-size:17px">The error stops being a surprise and becomes just another value.</span><small>Reading · DM Sans 400 · 17px (18px from md) · 1.65</small></div>
+      <div class="spec"><span class="mono" style="font-size:12.5px;color:var(--muted)">Jul 18, 2024 · 7 min read · #javascript</span><small>Meta · <code>.meta-mono</code> · Plex Mono 500 · 12.5px · −0.03em</small></div>
+      <div class="spec"><span class="mono" style="font-size:14px">const result = divide(10, 2)</span><small>Code · Plex Mono 500 · 14px · 1.7 · no ligatures</small></div>
+    </div>
+  </section>
+
+  <section class="sec" id="rhythm-section">
+    <header><h2>Rhythm<span class="dot">.</span></h2><p>Overrides on <code>prose</code> / <code>md:prose-lg</code>, tighter than the plugin defaults.</p></header>
+    <div>
+      <div class="scroll"><table>
+        <thead><tr><th>Element</th><th>Plugin</th><th>Now</th></tr></thead>
+        <tbody id="rhythm"></tbody>
+      </table></div>
+      <p class="sub">Containers</p>
+      <div class="scroll"><table><tbody id="layout"></tbody></table></div>
+    </div>
+  </section>
+
+  <section class="sec" id="components">
+    <header><h2>Components<span class="dot">.</span></h2><p>Live versions of each component: hover and click them.</p></header>
+    <div class="comp">
+      <div class="card">
+        <h3>Key</h3><p class="cls">.keycap · .keycap--pressed / [aria-current]</p>
+        <div class="row" id="keys"><a class="keycap" href="#components">GitHub ↗</a><a class="keycap" href="#components">RSS</a><button class="keycap on" type="button">1</button><button class="keycap" type="button">2</button></div>
+        <p class="n">Social links, pagination, menu button and back to top. When pressed it drops 1px and loses its shadow.</p>
+      </div>
+      <div class="card">
+        <h3>Action button</h3><p class="cls">.btn-accent</p>
+        <div class="row"><button class="btn-accent" type="button">Go to homepage</button><a class="keycap" style="min-height:40px;padding:0 16px;font-size:13px" href="#components">Browse tags</a></div>
+        <p class="n">Only for a page's main action (today, the 404).</p>
+      </div>
+      <div class="card">
+        <h3>Navigation</h3><p class="cls">Header.astro</p>
+        <nav class="nav"><a class="on" href="#components">Posts</a><a href="#components">Tags</a><a href="#components">About ↗</a></nav>
+        <p class="n">Active section underlined in blue, 2px. Hover underlines in the text color.</p>
+      </div>
+      <div class="card">
+        <h3>Sidebar tags</h3><p class="cls">Aside.astro</p>
+        <ul class="tl"><li class="on"><span>/00</span><span>all</span><span>39</span></li><li><span>/01</span><span>#personal</span><span>8</span></li><li><span>/02</span><span>#javascript</span><span>18</span></li></ul>
+        <div class="row" style="margin-top:12px"><span class="keycap on">all <span class="c">39</span></span><span class="keycap">#ai <span class="c">4</span></span><span class="keycap">#cs <span class="c">4</span></span></div>
+        <p class="n">Desktop: a numbered, ruled list. Mobile: a row of keys.</p>
+      </div>
+      <div class="card wide">
+        <h3>Post row</h3><p class="cls">PostRow.astro · home, tags and 404</p>
+        <ul class="post"><li><time>Feb 12, 2026</time><a href="#components">Why Ghostty Finally Became My Terminal of Choice</a><span class="t">#personal</span><p>I've spent years jumping between terminals. Back in my early Linux days, I was all in on Terminator…</p></li></ul>
+      </div>
+      <div class="card wide">
+        <h3>Code block</h3><p class="cls">codeWindow.ts + .code-window · everforest-dark theme on ink</p>
+        <div class="code">
+          <div class="hd"><span>JavaScript</span><button class="copy" type="button" id="cp">Copy</button></div>
+<pre><code><span class="k">function</span> <span class="f">divide</span>(a, b) {
+  <span class="k">if</span> (b === 0) <span class="k">return</span> { success: <span class="k">false</span>, error: <span class="s">"Division by zero"</span> }
+  <span class="k">return</span> { success: <span class="k">true</span>, value: a / b } <span class="cm">// no throw</span>
+}</code></pre>
+        </div>
+        <p class="n">The Copy button is the only orange piece: a warm key on the terminal. It turns green for a moment after copying.</p>
+      </div>
+      <div class="card">
+        <h3>Post text</h3><p class="cls">.prose</p>
+        <div class="prose">
+          <h3>One value, two paths<a href="#components">#</a></h3>
+          <p>Instead of <code>try/catch</code>, the function returns a <a href="#components">Result object</a>.</p>
+          <blockquote>The error becomes just another value.</blockquote>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Table of contents</h3><p class="cls">BlogContent.astro</p>
+        <ul class="toc"><li>The Technology Stack</li><li class="d3">Frontend</li><li class="d3 on">Architecture Highlights</li><li>Lessons Learned</li></ul>
+        <p class="n">The visible section gets a blue bar. The reading progress bar at the top uses the same blue.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="files">
+    <header><h2>Where it lives<span class="dot">.</span></h2><p>To change something, start here.</p></header>
+    <ul class="files">
+      <li><code>src/styles/global.css</code><span>Tokens, <code>.keycap</code>, <code>.btn-accent</code>, <code>.title-tight</code>, <code>.meta-mono</code>, code blocks and <code>prose</code> rhythm.</span></li>
+      <li><code>astro.config.ts</code><span>Fonts (DM Sans, IBM Plex Mono) and the Shiki theme.</span></li>
+      <li><code>src/components/Rocket.astro</code><span>The rocket. Copies in <code>public/favicon.svg</code> and <code>favicon.ico</code>.</span></li>
+      <li><code>Header · Aside · Footer</code><span>Header, sidebar with tags, and footer.</span></li>
+      <li><code>PostRow · Pagination · Me</code><span>Post row, pagination and author card.</span></li>
+      <li><code>src/layouts/BlogPost.astro</code><span>Post page: breadcrumb, title, metadata, table of contents, older/newer.</span></li>
+      <li><code>src/lib/codeWindow.ts</code><span>Code block frame and Copy button.</span></li>
+    </ul>
+  </section>
+  <p class="foot">Values reflect the feat/old-school-redesign branch as of Dec 7, 2026.</p>
+</main>
+
+<script>{
+const sw=(c,b)=>`<span class="sw"><i style="background:${c}"></i><code>${b}</code></span>`;
+const rows=(id,data)=>{document.getElementById(id).innerHTML=data.map(r=>`<tr><td>${sw(r[1],r[0])}</td><td><code>${r[2]||r[1]}</code></td><td class="u hide-s">${r[3]}</td></tr>`).join("")};
+rows("base",[
+["paper","#f7f8f5","","Background of everything"],
+["ink","#242923","","Text, titles, code background"],
+["secondary","#51594f","","Excerpts, bio, supporting text"],
+["muted","#596353","","Dates, tags, counters, footer"],
+["line","#cbd0c7","","Every rule and border"],
+["plate","#e9ede5","","Active tag in the sidebar"],
+["well","#edefe9","","Inline code, mobile table of contents"],
+["key","#e1e6dc","","Row hover"],
+["keycap","#343c32","","Pressed key"],
+["shadow","#c0c6ba","","Hard shadow of keys and boxes"]]);
+rows("acc",[
+["accent","#155dfc","oklch(54.6% .245 262.9)","Full stops, underlines, active states, focus, quotes. ≈4.9:1 on paper (AA)"],
+["accent-hover","#2b7fff","blue-500","Hover and the button's top highlight"],
+["accent-edge","#1447e6","blue-700","Button border"],
+["accent-shade","#193cb8","blue-800","Button shadow"],
+["accent-light","#51a2ff","blue-400","Focus on dark backgrounds"]]);
+document.getElementById("extra").innerHTML=[
+["#f58b46","Copy","Code Copy button (#f58b46, border #f99d5d, shadow #a9562e)"],
+["#a7c080","Copied","Copied state, everforest green"],
+["#efe4c9","Rocket","Body #efe4c9 · blues #155dfc #51a2ff #162456 #bedbff"]].map(r=>`<tr><td>${sw(r[0],r[1])}</td><td class="u">${r[2]}</td></tr>`).join("");
+document.getElementById("rhythm").innerHTML=[
+["Line height","1.78","1.65"],["Between paragraphs","1.33em","1em"],["Before a list","1.33em","0 (1.1em after)"],["Between items","0.67em + <p>","0.3em"],["<p> inside an item","1.33em","0"],["Blockquote","1.6em","1.25em"],["<hr> separator","3em","2em"]
+].map(r=>`<tr><td>${r[0].replace(/</g,"&lt;")}</td><td><code>${r[1].replace(/</g,"&lt;")}</code></td><td><code>${r[2].replace(/</g,"&lt;")}</code></td></tr>`).join("");
+document.getElementById("layout").innerHTML=[
+["Max width","max-w-6xl (72rem)","Header, home, tags, footer"],["Sidebar","15.5em","Sticky on scroll from md"],["Reading column","43.75rem (700px)","Posts and 404"],["Table of contents","w-52","Visible from lg"],["Posts per page","8","Was 4"]
+].map(r=>`<tr><td>${r[0]}</td><td><code>${r[1]}</code></td><td class="u hide-s">${r[2]}</td></tr>`).join("");
+const keys=document.getElementById("keys");
+keys.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;keys.querySelectorAll("button").forEach(x=>x.classList.toggle("on",x===b))});
+const cp=document.getElementById("cp");
+cp.addEventListener("click",()=>{cp.textContent="Copied!";cp.classList.add("ok");setTimeout(()=>{cp.textContent="Copy";cp.classList.remove("ok")},1500)});
+}</script>
+</body>
+</html>
