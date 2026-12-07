@@ -16,10 +16,7 @@ const { activeTag } = Astro.props
 const posts = sortMDByDate(await getCollection("blog"))
 const tagsCount = Object.entries(getUniqueTagsWithCount(posts))
 
-const path = Astro.url.pathname.replace(/\/$/, "")
-// The tags index already lists every tag; repeating it here adds nothing.
-const isTagsIndex = path === "/tags"
-const isHome = !activeTag && !path.startsWith("/tags")
+const isHome = !activeTag
 
 const items = [
   { label: "all", href: "/", count: posts.length, active: isHome },
@@ -42,34 +39,32 @@ const items = [
   </p>
   <SocialLinks class="mt-4" />
 
-  {!isTagsIndex && (
-    <nav class="mt-6 md:mt-8" aria-labelledby="aside-tags">
-      <h2 id="aside-tags" class="title-tight mb-2.5 text-[22px] max-md:sr-only">
-        Tags<span class="text-accent">.</span>
-      </h2>
-      <ul class="meta-mono flex flex-wrap gap-1.5 text-[13px] md:block md:border-t md:border-line">
-        {items.map(({ label, href, count, active }, index) => (
-          <li>
-            <a
-              class:list={[
-                "flex items-center gap-2 no-underline md:items-baseline",
-                // Phone: a row of keycaps. Desktop: a numbered, ruled list.
-                "keycap min-h-8 px-2.5 shadow-none max-md:shadow-key",
-                "md:grid md:min-h-0 md:grid-cols-[2.8em_minmax(0,1fr)_auto] md:rounded-none md:border-0 md:border-b md:border-line md:bg-transparent md:px-1.5 md:py-2 md:text-secondary md:hover:bg-key",
-                active && "keycap--pressed md:bg-plate! md:text-ink!",
-              ]}
-              href={href}
-              aria-current={active ? "page" : undefined}
-            >
-              <span class:list={["hidden md:inline", active ? "text-accent" : "text-muted"]}>
-                {`/${String(index).padStart(2, "0")}`}
-              </span>
-              <span>{label}</span>
-              <span class:list={[active ? "max-md:text-key" : "text-muted"]}>{count}</span>
-            </a>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  )}
+  <nav class="mt-6 md:mt-8" aria-labelledby="aside-tags">
+    <h2 id="aside-tags" class="title-tight mb-2.5 text-[22px] max-md:sr-only">
+      Tags<span class="text-accent">.</span>
+    </h2>
+    <ul class="meta-mono flex flex-wrap gap-1.5 text-[13px] md:block md:border-t md:border-line">
+      {items.map(({ label, href, count, active }, index) => (
+        <li>
+          <a
+            class:list={[
+              "flex items-center gap-2 no-underline md:items-baseline",
+              // Phone: a row of keycaps. Desktop: a numbered, ruled list.
+              "keycap min-h-8 px-2.5 shadow-none max-md:shadow-key",
+              "md:grid md:min-h-0 md:grid-cols-[2.8em_minmax(0,1fr)_auto] md:rounded-none md:border-0 md:border-b md:border-line md:bg-transparent md:px-1.5 md:py-2 md:text-secondary md:hover:bg-key",
+              active && "keycap--pressed md:bg-plate! md:text-ink!",
+            ]}
+            href={href}
+            aria-current={active ? "page" : undefined}
+          >
+            <span class:list={["hidden md:inline", active ? "text-accent" : "text-muted"]}>
+              {`/${String(index).padStart(2, "0")}`}
+            </span>
+            <span>{label}</span>
+            <span class:list={[active ? "max-md:text-key" : "text-muted"]}>{count}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </nav>
 </aside>
