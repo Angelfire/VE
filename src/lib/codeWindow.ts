@@ -75,3 +75,35 @@ export const codeWindow: ShikiTransformer = {
     ]
   },
 }
+
+/*
+  one-dark-pro paints a few tokens below 4.5:1 on its #282c34 background
+  (comments are 3.7:1). Swap them for lighter shades of the same hue so code
+  stays readable and passes WCAG AA.
+*/
+const READABLE_COLORS: Record<string, string> = {
+  "#7f848e": "#9097a3", // comments
+  "#5c6370": "#9097a3",
+  "#636b78": "#9097a3",
+  "#495162": "#9097a3",
+  "#e06c75": "#e67a82", // variables, tags
+  "#528bff": "#6b9bff",
+  "#f44747": "#ff6e6e",
+  "#be5046": "#e67e75",
+  "#c24038": "#e67e75",
+}
+
+const COLOR_PATTERN = new RegExp(Object.keys(READABLE_COLORS).join("|"), "gi")
+
+export const readableColors: ShikiTransformer = {
+  name: "readable-colors",
+  span(node) {
+    const { style } = node.properties
+    if (typeof style === "string") {
+      node.properties.style = style.replace(
+        COLOR_PATTERN,
+        color => READABLE_COLORS[color.toLowerCase()] ?? color
+      )
+    }
+  },
+}

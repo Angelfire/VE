@@ -5,7 +5,7 @@ import sitemap from "@astrojs/sitemap"
 
 import tailwindcss from "@tailwindcss/vite"
 
-import { codeWindow } from "./src/lib/codeWindow"
+import { codeWindow, readableColors } from "./src/lib/codeWindow"
 import { getPostLastmod } from "./src/lib/postLastmod"
 
 const postLastmod = getPostLastmod()
@@ -34,9 +34,9 @@ export default defineConfig({
 
   markdown: {
     shikiConfig: {
-      theme: "everforest-dark",
+      theme: "one-dark-pro",
       wrap: true,
-      transformers: [codeWindow],
+      transformers: [codeWindow, readableColors],
     },
   },
 
