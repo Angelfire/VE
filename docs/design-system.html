@@ -17,7 +17,7 @@
 :root{color-scheme:light;
 --paper:#f7f8f5;--ink:#242923;--sec:#51594f;--muted:#596353;--line:#cbd0c7;--plate:#e9ede5;--well:#edefe9;--key:#e1e6dc;--keycap:#343c32;--shadow:#c0c6ba;
 --accent:oklch(54.6% .245 262.881);--accent-hover:oklch(62.3% .214 259.815);--accent-edge:oklch(48.8% .243 264.376);--accent-shade:oklch(42.4% .199 265.638);--accent-light:oklch(70.7% .165 254.624);
---term:#242923;--mono:"IBM Plex Mono",ui-monospace,monospace}
+--term:#282c34;--mono:"IBM Plex Mono",ui-monospace,monospace}
 *{box-sizing:border-box;min-width:0}
 body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 "DM Sans",Arial,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
 h1,h2,h3,p,ul,ol,figure{margin:0}
@@ -81,13 +81,13 @@ td.u{color:var(--sec)}
 .tl li{display:grid;grid-template-columns:2.8em minmax(0,1fr) auto;gap:8px;padding:8px 6px;border-bottom:1px solid var(--line);color:var(--sec)}
 .tl li span:first-child,.tl li span:last-child{color:var(--muted)}
 .tl li.on{background:var(--plate);color:var(--ink)}.tl li.on span:first-child{color:var(--accent)}
-.code{border:1px solid #1d211d;border-radius:5px;background:var(--term);color:#d3c6aa;box-shadow:0 3px 0 var(--shadow);overflow:hidden}
-.code .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px 7px 14px;border-bottom:1px solid #3a4138;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#a9b2a2}
+.code{border:1px solid #181a1f;border-radius:5px;background:var(--term);color:#abb2bf;box-shadow:0 3px 0 var(--shadow);overflow:hidden}
+.code .hd{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:7px 8px 7px 14px;border-bottom:1px solid #3e4451;font:500 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:#abb2bf}
 .copy{min-width:64px;min-height:30px;padding:0 10px;border:1px solid #f99d5d;border-radius:3px;background:#f58b46;box-shadow:inset 0 1px 0 #ffb77c,0 2px 0 #a9562e;color:#262922;font:500 12px var(--mono);letter-spacing:-.03em;text-transform:none;cursor:pointer}
 .copy:hover{background:#ffa05f}.copy:active{translate:0 1px;box-shadow:inset 0 1px 0 #ffb77c}
-.copy.ok{background:#a7c080;border-color:#9fbf6a;box-shadow:inset 0 1px 0 #c3d9a0,0 2px 0 #5f7a3a}
+.copy.ok{background:#98c379;border-color:#a9d18e;box-shadow:inset 0 1px 0 #b8dc9e,0 2px 0 #5d7d45}
 .code pre{margin:0;padding:14px 16px;overflow-x:auto;font:500 14px/1.7 var(--mono);letter-spacing:-.02em}
-.k{color:#e67e80}.f{color:#a7c080}.s{color:#dbbc7f}.cm{color:#859289;font-style:italic}
+.k{color:#c678dd}.f{color:#61afef}.s{color:#98c379}.n2{color:#d19a66}.cm{color:#9097a3;font-style:italic}
 .prose{font-size:17px;line-height:1.65}
 .prose p{margin-bottom:1em}
 .prose a{font-weight:500;text-decoration-color:var(--accent)}
@@ -221,12 +221,12 @@ td.u{color:var(--sec)}
         <ul class="post"><li><time>Feb 12, 2026</time><a href="#components">Why Ghostty Finally Became My Terminal of Choice</a><span class="t">#personal</span><p>I've spent years jumping between terminals. Back in my early Linux days, I was all in on Terminator…</p></li></ul>
       </div>
       <div class="card wide">
-        <h3>Code block</h3><p class="cls">codeWindow.ts + .code-window · everforest-dark theme on ink</p>
+        <h3>Code block</h3><p class="cls">codeWindow.ts + .code-window · one-dark-pro theme, low-contrast tokens lightened to AA</p>
         <div class="code">
           <div class="hd"><span>JavaScript</span><button class="copy" type="button" id="cp">Copy</button></div>
 <pre><code><span class="k">function</span> <span class="f">divide</span>(a, b) {
-  <span class="k">if</span> (b === 0) <span class="k">return</span> { success: <span class="k">false</span>, error: <span class="s">"Division by zero"</span> }
-  <span class="k">return</span> { success: <span class="k">true</span>, value: a / b } <span class="cm">// no throw</span>
+  <span class="k">if</span> (b === 0) <span class="k">return</span> { success: <span class="n2">false</span>, error: <span class="s">"Division by zero"</span> }
+  <span class="k">return</span> { success: <span class="n2">true</span>, value: a / b } <span class="cm">// no throw</span>
 }</code></pre>
         </div>
         <p class="n">The Copy button is the only orange piece: a warm key on the terminal. It turns green for a moment after copying.</p>
@@ -284,7 +284,7 @@ rows("acc",[
 ["accent-light","#51a2ff","blue-400","Focus on dark backgrounds"]]);
 document.getElementById("extra").innerHTML=[
 ["#f58b46","Copy","Code Copy button (#f58b46, border #f99d5d, shadow #a9562e)"],
-["#a7c080","Copied","Copied state, everforest green"],
+["#98c379","Copied","Copied state, one-dark-pro green"],
 ["#efe4c9","Rocket","Body #efe4c9 · blues #155dfc #51a2ff #162456 #bedbff"]].map(r=>`<tr><td>${sw(r[0],r[1])}</td><td class="u">${r[2]}</td></tr>`).join("");
 document.getElementById("rhythm").innerHTML=[
 ["Line height","1.78","1.65"],["Between paragraphs","1.33em","1em"],["Before a list","1.33em","0 (1.1em after)"],["Between items","0.67em + <p>","0.3em"],["<p> inside an item","1.33em","0"],["Blockquote","1.6em","1.25em"],["<hr> separator","3em","2em"]
