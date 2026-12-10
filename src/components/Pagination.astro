@@ -10,7 +10,7 @@ const { page, url = "/" } = Astro.props
 
 const { currentPage, lastPage } = page
 
-const hrefFor = (pageNumber: number) => `${url}${pageNumber === 1 ? "" : pageNumber}`
+const hrefFor = (pageNumber: number) => `${url}${pageNumber === 1 ? "" : `${pageNumber}/`}`
 
 const base = "keycap h-10 text-[13px]"
 const idle = "text-ink"

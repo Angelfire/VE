@@ -160,7 +160,7 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, "\\u003c")
             {older ? (
               <a
                 class="keycap flex-col items-start! gap-0.5 px-3.5 py-3 font-sans tracking-normal"
-                href={`/${older.slug}`}
+                href={`/${older.slug}/`}
                 rel="prev"
               >
                 <span class="meta-mono text-[11.5px] text-muted">← older</span>
@@ -172,7 +172,7 @@ const jsonLdHtml = JSON.stringify(jsonLd).replace(/</g, "\\u003c")
             {newer && (
               <a
                 class="keycap flex-col items-start! gap-0.5 px-3.5 py-3 font-sans tracking-normal sm:items-end! sm:text-right"
-                href={`/${newer.slug}`}
+                href={`/${newer.slug}/`}
                 rel="next"
               >
                 <span class="meta-mono text-[11.5px] text-muted">newer →</span>

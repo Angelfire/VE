@@ -13,6 +13,10 @@ const postLastmod = getPostLastmod()
 // https://astro.build/config
 export default defineConfig({
   site: "https://velocidadescape.com/",
+  // Every page is served at a URL ending in "/" (the host 308-redirects the
+  // bare form). Keep generated links, like pagination prev/next, matching so
+  // crawlers never follow a redirect.
+  trailingSlash: "always",
   integrations: [
     mdx(),
     sitemap({
