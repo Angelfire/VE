@@ -24,7 +24,7 @@ const { slug, title, pubDate, tags = [], body, headingLevel: Heading = "h2" } = 
     {getFormattedDate({ date: pubDate })}
   </time>
   <Heading class="col-span-full text-[17px] leading-snug font-semibold tracking-[-0.03em] sm:col-span-1 sm:text-lg">
-    <a class="decoration-line hover:decoration-accent" href={`/${slug}`}>
+    <a class="decoration-line hover:decoration-accent" href={`/${slug}/`}>
       {title}
     </a>
   </Heading>

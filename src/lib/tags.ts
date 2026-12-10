@@ -14,7 +14,7 @@ export const TAGS = [
 
 export type Tag = (typeof TAGS)[number]
 
-// Tag pages live at lowercase URLs: /tags/javascript.
+// Tag pages live at lowercase URLs: /tags/javascript/.
 export const tagSlug = (tag: string) => tag.toLowerCase()
 
-export const tagHref = (tag: string) => `/tags/${tagSlug(tag)}`
+export const tagHref = (tag: string) => `/tags/${tagSlug(tag)}/`
